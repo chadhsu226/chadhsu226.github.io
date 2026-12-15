@@ -29,5 +29,6 @@ Sean（許智翔）的個人首頁 `chadhsu226.github.io`，是所有課程講�
 - 如果這個任務是 Sean 用 GitHub Issue 交辦的，完成後在該 issue 留言貼 commit 連結再關閉。
 
 ## 目前的分工共識
+- **ai-hub（`chadhsu226/ai-hub`）**：自 2026-12-15 起由開發端（另一個 Claude Project）全權管理，包括內容和部署。本 repo 只維護首頁的「AI 實驗室」卡片：依 ai-hub repo 的 `AGENT_LOG.md` 與 `index.html`（作品集）撰寫卡片文字。不要推送 ai-hub repo。
 - 每日早報、每週遊戲設計：目前由 Claude 端的排程任務負責（狀態延續性較高，維持固定），不要重複建立同類排程。
 - 其他新任務由 Sean 逐項指派給 Claude 或 Codex。兩邊都應假設「對方可能剛動過這個 repo」，動工前務必先讀 AGENT_LOG.md + pull 最新 HEAD。

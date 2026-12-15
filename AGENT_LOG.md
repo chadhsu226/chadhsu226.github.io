@@ -10,6 +10,12 @@
 
 ---
 
+## 2026-12-15 — Claude — AI hub 卡片改為作品集介紹；ai-hub 交接給開發端
+- 做了什麼：首頁 AI 實驗室卡片標題改為「AI 投資決策中樞 · 作品集」，標籤改為「BETA · 需密碼」，介紹文字改寫為兩件作品（AI 投資決策中樞、市場天文台），按鈕改為「進入作品集」；AGENTS.md 分工共識加入 ai-hub 條目
+- 為什麼：ai-hub 已改成先輸入密碼再進入作品集（2026-12-11）；Sean 決定 ai-hub 全交給開發端，本 repo 只維護卡片
+- 動到的檔案：index.html、AGENTS.md、AGENT_LOG.md
+- Commit：（見本次 commit）
+
 ## 2026-11-19 — Claude — 財金系辦公室聖誕版、生動版更新
 - 做了什麼：以本機最新 聖誕版／生動版 覆蓋 clusters/finance-dept-office_xmas.html、clusters/finance-dept-office.html
 - 為什麼：Sean 改版
