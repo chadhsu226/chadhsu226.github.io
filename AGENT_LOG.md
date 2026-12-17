@@ -10,6 +10,12 @@
 
 ---
 
+## 2026-12-17 — Claude — 主頁預覽版：海面改藍色、企業實習改為下學期
+- 做了什麼：index_v2.html 海面/淺灘配色改為藍色系（深淺色皆是）；sites.json 企業實習 current→false、新增 next:true，前端支援「下學期」標籤（地圖、面板、目錄），本學期區塊的實習卡改名「實習申請截止」
+- 為什麼：Sean 指出企業實習是下學期課程，並希望海面是藍色
+- 動到的檔案：index_v2.html、sites.json、AGENT_LOG.md
+- Commit：（見本次 commit）
+
 ## 2026-12-17 — Claude — 新主頁預覽版 index_v2.html（群島地圖風）＋ sites.json
 - 做了什麼：新增 index_v2.html（SVG 群島地圖、島嶼資訊面板、頂部早報指數跑馬燈、「本學期」區塊與實習近期截止、完整目錄、Ctrl+K 全站講義搜尋、深淺色切換、手機版直式地圖）與 sites.json（所有島嶼、群組、座標與 76 個頁面的搜尋索引）。不使用 Tailwind CDN。
 - 為什麼：Sean 覺得現行主頁太像清單、對象混雜、早報卡太佔位置；選定群島地圖風改版。現行 index.html 未動，確認後再切換。

@@ -1,5 +1,5 @@
 {
- "_說明": "主頁 index_v2.html 的唯一資料來源。新增站台＝在 islands 加一筆；本學期課程把 current 設為 true；pages 是 Ctrl+K 搜尋與島嶼面板的頁面清單。座標 pos=桌機(1200x720)、mpos=手機(720x1200)，r=島嶼大小。 群組標籤位置：groups 的 lpos（桌機）/ mlpos（手機）。",
+ "_說明": "主頁 index_v2.html 的唯一資料來源。新增站台＝在 islands 加一筆；本學期課程把 current 設為 true；pages 是 Ctrl+K 搜尋與島嶼面板的頁面清單。座標 pos=桌機(1200x720)、mpos=手機(720x1200)，r=島嶼大小。 群組標籤位置：groups 的 lpos（桌機）/ mlpos（手機）。 下學期才開的課設 next: true（顯示「下學期」標籤，不會被當成封存）。",
  "semester": "115 學年度上學期",
  "groups": [
   {
@@ -413,7 +413,7 @@
    "icon": "💼",
    "name": "企業實習",
    "en": "Internships",
-   "current": true,
+   "current": false,
    "desc": "系上轉發的企業實習與徵才資訊，含職缺、期間、待遇與申請截止日。",
    "url": "https://chadhsu226.github.io/internship/",
    "pos": [
@@ -425,7 +425,8 @@
     520
    ],
    "r": 40,
-   "pages": []
+   "pages": [],
+   "next": true
   },
   {
    "id": "brief",

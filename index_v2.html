@@ -22,7 +22,7 @@ document.documentElement.setAttribute('data-theme',t);})();
 [data-theme="light"]{
   --bg:#eef3f1; --paper:#fbfaf6; --ink:#1c2b33; --muted:#5d6d73; --line:#d3dfdc; --top-bg:rgba(238,243,241,.82);
   --accent:#c4573b; --up:#1f8a4c; --down:#c63b34;
-  --sea:#cfe2e1; --wave:#b3d0d0; --grat:#b9d2d1; --shoal:#e2eee8; --shoal-line:#9fc3bf; --sand:#efe1bb;
+  --sea:#9fcdea; --wave:#83bce0; --grat:#8cc2e3; --shoal:#c6e4f4; --shoal-line:#78b2d8; --sand:#efe1bb;
   --shadow:rgba(40,70,80,.28); --land-edge:rgba(28,43,51,.18); --label-bg:rgba(251,250,246,.9); --group-ink:#3e5a63;
   --rock:#9a9486; --beam:rgba(255,214,120,.55);
   --l-course:#8fbf8a; --h-course:#b6d7a9; --l-lab:#7fa8c9; --h-lab:#abc8de; --l-teach:#d6a85c; --h-teach:#e9c98d;
@@ -31,7 +31,7 @@ document.documentElement.setAttribute('data-theme',t);})();
 [data-theme="dark"]{
   --bg:#0a1620; --paper:#10202b; --ink:#e4edef; --muted:#8ca1a9; --line:#203644; --top-bg:rgba(10,22,32,.8);
   --accent:#ec8a63; --up:#4fc27f; --down:#f0706a;
-  --sea:#0d2230; --wave:#16364a; --grat:#173344; --shoal:#13303f; --shoal-line:#2b5868; --sand:#4a4634;
+  --sea:#0b2a4a; --wave:#13395f; --grat:#14395c; --shoal:#164268; --shoal-line:#2c6190; --sand:#4a4634;
   --shadow:rgba(0,0,0,.55); --land-edge:rgba(255,255,255,.1); --label-bg:rgba(16,32,43,.88); --group-ink:#8fb3bd;
   --rock:#5d5a52; --beam:rgba(255,220,140,.42);
   --l-course:#4f7f56; --h-course:#6d9b6f; --l-lab:#3f6888; --h-lab:#5a86a7; --l-teach:#8c6c35; --h-teach:#ab894d;
@@ -126,6 +126,7 @@ button{font:inherit;color:inherit}
 .lbl .ln{font:700 16.5px var(--f-display);fill:var(--ink);text-anchor:middle;letter-spacing:.03em}
 .lbl .le{font:10px var(--f-mono);fill:var(--muted);text-anchor:middle;letter-spacing:.06em}
 .lbl .le .cur{fill:var(--accent);font-weight:500}
+.lbl .le .nxt{fill:var(--group-ink);font-weight:500}
 svg.m .gl{font-size:28px} svg.m .gle{font-size:14px}
 svg.m .lbl .ln{font-size:24px} svg.m .lbl .le{font-size:14px}
 svg[data-focus] .isl:not(.f),svg[data-focus] .lbl:not(.f){opacity:.22}
@@ -148,6 +149,7 @@ svg[data-focus] .isl:not(.f),svg[data-focus] .lbl:not(.f){opacity:.22}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tag{font:11px var(--f-mono);border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--muted)}
 .tag.cur{color:var(--accent);border-color:var(--accent)}
+.tag.nxt{color:var(--l-lab);border-color:var(--l-lab)}
 .p-desc{margin:10px 0 14px;font-size:14.5px;color:var(--ink)}
 .go{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border-radius:12px;padding:9px 18px;font-weight:500;font-size:14px;transition:background .2s,transform .2s}
 .go:hover{background:var(--accent);transform:translateY(-1px)}
@@ -273,7 +275,7 @@ footer a:hover{color:var(--accent)}
   </section>
 
   <section class="wrap sec" id="now">
-    <div class="sec-h"><span class="kicker">本學期 / NOW</span><h2 id="sem">本學期</h2><p>這學期正在上的課與近期截止日</p></div>
+    <div class="sec-h"><span class="kicker">本學期 / NOW</span><h2 id="sem">本學期</h2><p>這學期正在上的課，以及下學期實習的申請截止日</p></div>
     <div class="now-grid" id="now-grid"></div>
   </section>
 
@@ -390,7 +392,7 @@ function renderMap(){
   var labels=[];
   DATA.islands.forEach(function(i){
     var p=i[m?'mpos':'pos'],r=i.r,s=hash(i.id),d=blob(s,r),g=GROUPS[i.group];
-    var cls='isl g-'+g.hue+(i.current?' cur':'')+(i.group==='course'&&!i.current?' arch':'');
+    var cls='isl g-'+g.hue+(i.current?' cur':'')+(i.group==='course'&&!i.current&&!i.next?' arch':'');
     var aria=i.name+'，'+g.name;
     if(i.kind==='lighthouse'){
       o.push('<g class="'+cls+'" data-id="'+i.id+'" tabindex="0" role="button" aria-label="'+esc(aria)+'" transform="translate('+p[0]+' '+p[1]+')">',
@@ -414,7 +416,7 @@ function renderMap(){
         '<circle class="sel" r="'+(r*1.42).toFixed(0)+'"/></g>');
     }
     var ly=p[1]+(i.kind==='lighthouse'?r*1.35:r*1.14)+(m?30:22);
-    labels.push('<g class="lbl" data-id="'+i.id+'" transform="translate('+p[0]+' '+ly.toFixed(0)+')"><rect class="lbg" rx="9"/><text class="ln" y="0">'+esc(i.name)+'</text><text class="le" y="'+(m?22:16)+'">'+esc(i.en)+(i.current?'<tspan class="cur"> · 本學期</tspan>':'')+'</text></g>');
+    labels.push('<g class="lbl" data-id="'+i.id+'" transform="translate('+p[0]+' '+ly.toFixed(0)+')"><rect class="lbg" rx="9"/><text class="ln" y="0">'+esc(i.name)+'</text><text class="le" y="'+(m?22:16)+'">'+esc(i.en)+(i.current?'<tspan class="cur"> · 本學期</tspan>':i.next?'<tspan class="nxt"> · 下學期</tspan>':'')+'</text></g>');
   });
   // ferry (desktop)
   if(!m&&!reduce){
@@ -486,7 +488,8 @@ function openPanel(id){
   $('#p-ico').textContent=i.icon;$('#p-name').textContent=i.name;$('#p-en').textContent=i.en;
   var tags=[];
   if(i.current)tags.push('<span class="tag cur">本學期</span>');
-  if(i.group==='course'&&!i.current)tags.push('<span class="tag">封存 · 仍可瀏覽</span>');
+  if(i.next)tags.push('<span class="tag nxt">下學期</span>');
+  else if(i.group==='course'&&!i.current)tags.push('<span class="tag">封存 · 仍可瀏覽</span>');
   if(i.lock)tags.push('<span class="tag">🔒 需密碼</span>');
   if(i.pages&&i.pages.length)tags.push('<span class="tag">'+i.pages.length+' 個頁面</span>');
   tags.push('<span class="tag">'+esc(g['for'])+'</span>');
@@ -544,7 +547,7 @@ function renderNow(){
   }).join('');
   var it=ISL.intern;
   if(it){
-    h+='<div class="card g-course" id="jobs-card"><div class="ch"><span class="ci">'+it.icon+'</span><div><h3>近期截止</h3><div class="ce">企業實習 · INTERNSHIPS</div></div></div>'+
+    h+='<div class="card g-course" id="jobs-card"><div class="ch"><span class="ci">'+it.icon+'</span><div><h3>實習申請截止</h3><div class="ce">下學期企業實習 · INTERNSHIPS</div></div></div>'+
        '<div id="jobs-mini">'+jobsHTML(3)+'</div><div class="row"><a class="btn pri" href="'+esc(it.url)+'" target="_blank" rel="noopener">所有實習 ↗</a></div></div>';
   }
   $('#now-grid').innerHTML=h;
@@ -564,7 +567,7 @@ function renderAtlas(){
     var is=DATA.islands.filter(function(i){return i.group===g.id});
     return '<div class="ag g-'+g.hue+'"><div class="ag-h"><i></i><b>'+esc(g.name)+'</b><small>'+esc(g['for'])+'</small></div>'+
       is.map(function(i){
-        var tg=i.current?'<span class="tag cur tg">本學期</span>':(i.group==='course'?'<span class="tag tg">封存</span>':(i.lock?'<span class="tag tg">🔒</span>':''));
+        var tg=i.current?'<span class="tag cur tg">本學期</span>':i.next?'<span class="tag nxt tg">下學期</span>':(i.group==='course'?'<span class="tag tg">封存</span>':(i.lock?'<span class="tag tg">🔒</span>':''));
         return '<a class="arow" href="'+esc(i.url)+'" target="_blank" rel="noopener"><span>'+i.icon+'</span><span>'+esc(i.name)+'</span>'+tg+'</a>';
       }).join('')+'</div>';
   }).join('');
