@@ -10,6 +10,12 @@
 
 ---
 
+## 2026-12-17 — Claude — 新增原版風格精簡預覽 index_v4.html
+- 做了什麼：以原 index.html 的視覺風格（Noto Serif TC、漸層 icon、accent bar）重做精簡版：拿掉大型個人 hero（名字移到導覽列）、早報改為導覽列下方跑馬燈、卡片縮小並以 4 欄密排（課程／工具實驗室遊戲／學群三區）、本學期與下學期標籤、企業實習卡顯示最近截止日、Ctrl+K 搜尋、深淺色。卡片由 sites.json 產生；sites.json 新增 accent 欄位（沿用原版各卡顏色）
+- 為什麼：Sean 比較後偏好原版風格，但要早報變跑馬燈、版面更密、名字區塊不要佔半個版面
+- 動到的檔案：index_v4.html（新增）、sites.json、AGENT_LOG.md；index.html 未動
+- Commit：（見本次 commit）
+
 ## 2026-12-17 — Claude — 新增終端機風預覽版 index_v3.html；sites.json 移除行為財務學
 - 做了什麼：新增 index_v3.html（金融終端機風：狀態列含台北時鐘與台股盤中/收盤、早報跑馬燈、指令列可輸入代碼或關鍵字、課程監看表含頁面類型組成、DETAIL 面板、MKT 指數表、下學期實習截止 D-day、其他站台目錄）。與 index_v2.html 共用 sites.json；sites.json 為每座島加上 code 欄位，並移除行為財務學
 - 為什麼：Sean 想比較群島風與終端機風兩種主頁方案；行為財務學不再放在新主頁
