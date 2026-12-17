@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chih-Hsiang Hsu | Resources</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Noto Serif TC', serif; }
+        .mono { font-family: 'DM Mono', monospace; }
+        section { scroll-margin-top: 5.5rem; }
+
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background-color: #fafbff;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .hero-blob {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(70px);
+            opacity: 0.4;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .blob-1 { width: 340px; height: 340px; background: #93c5fd; top: -120px; left: 4%; }
+        .blob-2 { width: 300px; height: 300px; background: #c4b5fd; top: -80px; right: 6%; }
+        .blob-3 { width: 240px; height: 240px; background: #fbcfe8; bottom: -140px; left: 42%; }
+
+        /* ===== 早報卡片樣式 ===== */
+        .report-card {
+            position: relative;
+            background: linear-gradient(135deg, #eef2ff 0%, #f6f9ff 100%);
+            border: 1px solid #dde4fb;
+            color: #1e293b;
+        }
+        .report-card::before {
+            content: "";
+            position: absolute;
+            top: -35%;
+            right: -8%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(79,70,229,0.10), transparent 70%);
+            pointer-events: none;
+        }
+        .report-card h2 { color: #1e293b; }
+        .report-card .tag {
+            background: #ffffff;
+            color: #4f46e5;
+            border: 1px solid #c7d2fe;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        .report-card .meta { color: #64748b; font-size: 13px; }
+        .report-card .view-link {
+            color: #fff;
+            background: linear-gradient(90deg, #4f46e5, #3b82f6);
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            display: inline-block;
+            transition: opacity 0.2s, transform 0.2s;
+            position: relative;
+            z-index: 1;
+        }
+        .report-card .view-link:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        /* 指數預覽區 */
+        .index-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 12px 0;
+            position: relative;
+            z-index: 1;
+        }
+        .index-chip {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+        .index-chip .name { color: #94a3b8; font-size: 11px; }
+        .index-chip .val { color: #1e293b; font-weight: 600; }
+        .index-chip .up { color: #16a34a; }
+        .index-chip .down { color: #dc2626; }
+
+        /* 載入狀態 */
+        .loading-pulse {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        /* fade in */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up { animation: fadeUp 0.6s ease-out both; }
+        .fade-up:nth-child(1) { animation-delay: 0.05s; }
+        .fade-up:nth-child(2) { animation-delay: 0.15s; }
+        .fade-up:nth-child(3) { animation-delay: 0.25s; }
+        .fade-up:nth-child(4) { animation-delay: 0.35s; }
+        .fade-up:nth-child(5) { animation-delay: 0.45s; }
+        .fade-up:nth-child(6) { animation-delay: 0.55s; }
+
+        /* ===== 課程卡片 ===== */
+        .icon-badge {
+            width: 56px; height: 56px; border-radius: 16px;
+            background: linear-gradient(135deg, var(--accent-from, #6366f1), var(--accent-to, #4f46e5));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 26px; flex-shrink: 0;
+            box-shadow: 0 10px 22px -8px var(--accent-to, #4f46e5);
+        }
+        .icon-badge-sm { width: 44px; height: 44px; border-radius: 12px; font-size: 20px; }
+
+        .course-card {
+            position: relative;
+            display: block;
+            background: #fff;
+            border: 1px solid #f1f5f9;
+            border-radius: 20px;
+            padding: 1.5rem;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 42px -14px var(--glow, rgba(0,0,0,0.12));
+            border-color: transparent;
+        }
+        .course-card-sm { padding: 1.25rem; }
+        .accent-bar {
+            position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--accent-from, #6366f1), var(--accent-to, #4f46e5));
+        }
+        .course-link {
+            display: inline-flex; align-items: center; gap: 4px; font-weight: 700;
+            background: linear-gradient(90deg, var(--accent-from, #6366f1), var(--accent-to, #4f46e5));
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .arrow { display: inline-block; transition: transform 0.2s ease; }
+        .course-card:hover .arrow { transform: translateX(4px); }
+
+        /* section kicker */
+        .kicker {
+            font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em;
+            color: #94a3b8; text-transform: uppercase;
+        }
+
+        /* 教學小工具 banner */
+        .tool-banner {
+            position: relative;
+            display: block;
+            background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%);
+            border: 1px solid #a7f3d0;
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .tool-banner:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 22px 42px -16px rgba(16,185,129,0.28);
+        }
+        .tool-banner .arrow { display: inline-block; transition: transform 0.2s ease; }
+        .tool-banner:hover .arrow { transform: translateX(4px); }
+        .tag-tool {
+            background: #ffffff;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        .tool-link {
+            color: #047857;
+            border: 1px solid #6ee7b7;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: inline-block;
+            background: #ffffff;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+        }
+        .tool-banner:hover .tool-link { background: #047857; color: #fff; border-color: #047857; }
+
+        /* 放鬆心情 banner（玫瑰色系） */
+        .tool-banner.accent-rose:hover { box-shadow: 0 22px 42px -16px rgba(225,29,72,0.28); }
+        .tool-banner.accent-rose .tool-link { color: #e11d48; border-color: #fda4af; }
+        .tool-banner.accent-rose:hover .tool-link { background: #e11d48; color: #fff; border-color: #e11d48; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <nav class="sticky top-0 z-50 backdrop-blur-md bg-white/80 border-b border-gray-100">
+        <div class="container mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#top" class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-600 to-blue-500 text-white flex items-center justify-center font-bold text-sm mono">CH</span>
+                <span class="font-semibold text-gray-900 hidden sm:inline">許智翔 Chih-Hsiang Hsu</span>
+            </a>
+            <div class="flex items-center gap-6 text-sm text-gray-500 mono">
+                <a href="#report-section" class="hover:text-gray-900 transition-colors">早報</a>
+                <a href="#courses" class="hover:text-gray-900 transition-colors">課程</a>
+                <a href="#tools" class="hover:text-gray-900 transition-colors">工具</a>
+                <a href="https://github.com/chadhsu226" target="_blank" class="hover:text-gray-900 transition-colors">GitHub ↗</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="top" class="hero py-8 md:py-10 border-b border-gray-200">
+        <div class="hero-blob blob-1"></div>
+        <div class="hero-blob blob-2"></div>
+        <div class="hero-blob blob-3"></div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <span class="inline-block mono text-xs tracking-[0.2em] text-indigo-600 bg-indigo-50 border border-indigo-100 px-4 py-1.5 rounded-full mb-4 fade-up">STATISTICS · FINANCE · EDTECH</span>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2 fade-up">許智翔 <span class="text-gray-400 font-normal">Chih-Hsiang Hsu</span></h1>
+            <p class="text-base text-gray-600 fade-up">銘傳大學 財務金融系 | Department of Finance, Ming Chuan University</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-6">
+
+        <!-- 早報卡片（全寬） -->
+        <div class="report-card rounded-2xl p-4 mb-6 card-hover fade-up overflow-hidden" id="report-section" style="--accent-from:#4f46e5; --accent-to:#3b82f6;">
+            <span class="accent-bar"></span>
+            <div class="relative z-10">
+                <div class="flex items-start justify-between flex-wrap gap-3 mb-1">
+                    <div>
+                        <div class="flex items-center gap-3 mb-1">
+                            <h2 class="text-xl font-semibold">📊 今日股市看盤重點</h2>
+                            <span class="tag mono">LIVE DAILY</span>
+                        </div>
+                        <p class="meta" id="report-date">載入中...</p>
+                    </div>
+                    <a href="report/morning-brief.html" target="_blank" class="view-link mono">
+                        開啟完整早報 →
+                    </a>
+                </div>
+
+                <!-- 摘要文字 -->
+                <p class="text-sm mb-2" style="color:#475569; line-height:1.5;" id="report-summary">
+                    <span class="loading-pulse">正在載入今日早報摘要...</span>
+                </p>
+
+                <!-- 指數快覽 -->
+                <div class="index-row" id="report-indices">
+                    <!-- 由 JS 動態填入 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- AI 投資決策中樞 -->
+        <section id="ai-hub" class="mb-8">
+            <div class="flex items-baseline gap-6 mb-4">
+                <h2 class="kicker mono whitespace-nowrap">AI 實驗室 / AI LAB</h2>
+                <div class="h-px flex-1 bg-gray-200"></div>
+            </div>
+            <a href="https://chadhsu226.github.io/ai-hub/" class="tool-banner fade-up" style="padding:1.5rem; background:linear-gradient(135deg,#eef2ff 0%,#ecfeff 100%); border-color:#c7d2fe;">
+                <div class="flex items-start justify-between flex-wrap gap-6">
+                    <div class="flex items-start gap-5">
+                        <div class="icon-badge" style="--accent-from:#6366f1; --accent-to:#0891b2;">📈</div>
+                        <div>
+                            <div class="flex items-center gap-3 mb-1">
+                                <h3 class="text-xl font-bold text-indigo-900">AI 投資決策中樞 · 作品集</h3>
+                                <span class="tag-tool mono" style="color:#4f46e5; border-color:#c7d2fe;">BETA</span>
+                            </div>
+                            <p class="text-indigo-900/70 max-w-xl text-sm leading-relaxed">AI 金融儀表板作品集，目前收錄兩件作品：<strong>AI 投資決策中樞</strong>（多代理 AI 決策展示，附導覽模式）與<strong>市場天文台</strong>（以真實市場資料自動更新）。</p>
+                        </div>
+                    </div>
+                    <span class="tool-link mono whitespace-nowrap self-center">進入作品集 <span class="arrow">→</span></span>
+                </div>
+            </a>
+        </section>
+
+        <!-- 課程區 -->
+        <section id="courses" class="mb-8">
+            <div class="flex items-baseline gap-6 mb-4">
+                <h2 class="kicker mono whitespace-nowrap">精選課程 / FEATURED COURSES</h2>
+                <div class="h-px flex-1 bg-gray-200"></div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <a href="https://chadhsu226.github.io/Statistics1/" class="course-card course-card-sm fade-up" style="--accent-from:#3b82f6; --accent-to:#4f46e5; --glow:#dbeafe;">
+                    <span class="accent-bar"></span>
+                    <div class="icon-badge icon-badge-sm mb-3">📈</div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1">統計學（一）</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">涵蓋敘述統計、機率、機率分配、抽樣分配與估計，搭配互動模擬工具與完整範例。</p>
+                </a>
+
+                <a href="https://chadhsu226.github.io/Statistics2/" class="course-card course-card-sm fade-up" style="--accent-from:#0ea5e9; --accent-to:#2563eb; --glow:#e0f2fe;">
+                    <span class="accent-bar"></span>
+                    <div class="icon-badge icon-badge-sm mb-3">📐</div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1">統計學（二）</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">涵蓋假設檢定、推論統計與迴歸分析，包含詳細數學推導與實務範例。</p>
+                </a>
+
+                <a href="https://chadhsu226.github.io/financial-math/" class="course-card course-card-sm fade-up" style="--accent-from:#f59e0b; --accent-to:#ea580c; --glow:#fef3c7;">
+                    <span class="accent-bar"></span>
+                    <div class="icon-badge icon-badge-sm mb-3">💹</div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1">財務數學</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">互動式練習題庫，深化證券評價、資本預算與投資組合量化分析。</p>
+                </a>
+
+                <a href="https://chadhsu226.github.io/behavioral-finance/" class="course-card course-card-sm fade-up" style="--accent-from:#a855f7; --accent-to:#c026d3; --glow:#f3e8ff;">
+                    <span class="accent-bar"></span>
+                    <div class="icon-badge icon-badge-sm mb-3">🧠</div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1">行為財務學</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">經典文獻導讀影片系列，深入理解市場非理性、噪音交易者與套利限制。</p>
+                </a>
+
+                <a href="https://chadhsu226.github.io/python-finance/" class="course-card course-card-sm fade-up" style="--accent-from:#14b8a6; --accent-to:#0891b2; --glow:#ccfbf1;">
+                    <span class="accent-bar"></span>
+                    <div class="icon-badge icon-badge-sm mb-3">🐍</div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1">Python 與金融資料分析</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">從 Python 基礎、pandas 到報酬率、風險與策略回測，用真實台股資料學會讀懂與驗證程式。</p>
+                </a>
+
+                <a href="https://chadhsu226.github.io/amc10/" class="course-card course-card-sm fade-up" style="--accent-from:#ef4444; --accent-to:#db2777; --glow:#ffe4e6;">
+                    <span class="accent-bar"></span>
+                    <div class="icon-badge icon-badge-sm mb-3">🧮</div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1">Math exercises for my son</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">AMC 10 系統講義 18 章與教學短片。🔒 需輸入密碼。</p>
+                </a>
+
+                <a href="https://chadhsu226.github.io/internship/" class="course-card course-card-sm fade-up" style="--accent-from:#84cc16; --accent-to:#16a34a; --glow:#dcfce7;">
+                    <span class="accent-bar"></span>
+                    <div class="icon-badge icon-badge-sm mb-3">💼</div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1">企業實習</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">系上轉發的企業實習與徵才資訊，含職缺、期間、待遇與申請截止日。</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- 教學小工具 -->
+        <section id="tools" class="mb-8">
+            <div class="flex items-baseline gap-6 mb-4">
+                <h2 class="kicker mono whitespace-nowrap">教學資源 / FOR TEACHERS</h2>
+                <div class="h-px flex-1 bg-gray-200"></div>
+            </div>
+            <a href="https://chadhsu226.github.io/teacher_tool/" class="tool-banner fade-up" style="padding:1.5rem;">
+                <div class="flex items-start justify-between flex-wrap gap-6">
+                    <div class="flex items-start gap-5">
+                        <div class="icon-badge" style="--accent-from:#10b981; --accent-to:#0d9488;">🧰</div>
+                        <div>
+                            <div class="flex items-center gap-3 mb-1">
+                                <h3 class="text-xl font-bold text-emerald-800">教學小工具</h3>
+                                <span class="tag-tool mono">FOR TEACHERS</span>
+                            </div>
+                            <p class="text-emerald-900/70 max-w-xl text-sm leading-relaxed">課堂與考試實用工具，目前包含<strong>隨機座位安排</strong>與<strong>考試計時器</strong>（可投放至投影螢幕讓同學看時間）。</p>
+                        </div>
+                    </div>
+                    <span class="tool-link mono whitespace-nowrap self-center">開啟工具 <span class="arrow">→</span></span>
+                </div>
+            </a>
+        </section>
+
+        <!-- 放鬆心情 -->
+        <section id="relax">
+            <div class="flex items-baseline gap-6 mb-4">
+                <h2 class="kicker mono whitespace-nowrap">放鬆心情 / TAKE A BREAK</h2>
+                <div class="h-px flex-1 bg-gray-200"></div>
+            </div>
+            <a href="https://chadhsu226.github.io/games/" class="tool-banner accent-rose fade-up" style="padding:1.5rem; background:linear-gradient(135deg,#fff1f2 0%,#fef2f8 100%); border-color:#fecdd3;">
+                <div class="flex items-start justify-between flex-wrap gap-6">
+                    <div class="flex items-start gap-5">
+                        <div class="icon-badge" style="--accent-from:#f43f5e; --accent-to:#e11d48;">🎮</div>
+                        <div>
+                            <div class="flex items-center gap-3 mb-1">
+                                <h3 class="text-xl font-bold text-rose-800">Game Zone</h3>
+                                <span class="tag-tool mono" style="color:#e11d48; border-color:#fecdd3;">FOR FUN</span>
+                            </div>
+                            <p class="text-rose-900/70 max-w-xl text-sm leading-relaxed">教學之餘的益智遊戲園地，挑戰您的策略與反應力。</p>
+                        </div>
+                    </div>
+                    <span class="tool-link mono whitespace-nowrap self-center">開始遊玩 <span class="arrow">→</span></span>
+                </div>
+            </a>
+        </section>
+
+        <!-- 學群介紹 -->
+        <section id="clusters" class="mt-8">
+            <div class="flex items-baseline gap-6 mb-4">
+                <h2 class="kicker mono whitespace-nowrap">學群介紹 / ACADEMIC CLUSTERS</h2>
+                <div class="h-px flex-1 bg-gray-200"></div>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <a href="clusters/finance-management-islands.html" class="course-card course-card-sm fade-up" style="--accent-from:#10b981; --accent-to:#0d9488; --glow:#d1fae5;">
+                    <span class="accent-bar"></span>
+                    <div class="icon-badge icon-badge-sm mb-3">🗺️</div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1">財經暨管理群島</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">財經與管理學群的動態地圖，一覽各科系的島嶼位置與連結。</p>
+                </a>
+
+                <a href="clusters/finance-islands.html" class="course-card course-card-sm fade-up" style="--accent-from:#0ea5e9; --accent-to:#0d9488; --glow:#e0f2fe;">
+                    <span class="accent-bar"></span>
+                    <div class="icon-badge icon-badge-sm mb-3">🏝️</div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1">財經群島</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">聚焦財經學群的動態地圖，認識財金、會計、經濟等科系。</p>
+                </a>
+
+                <a href="clusters/mcu-campus-tour.html" class="course-card course-card-sm fade-up" style="--accent-from:#6366f1; --accent-to:#2563eb; --glow:#e0e7ff;">
+                    <span class="accent-bar"></span>
+                    <div class="icon-badge icon-badge-sm mb-3">🏫</div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1">銘傳管理學院</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">銘傳大學管理學院互動校園導覽，認識系所特色與學習環境。</p>
+                </a>
+
+                <a href="clusters/finance-dept-office_xmas.html" class="course-card course-card-sm fade-up" style="--accent-from:#f59e0b; --accent-to:#ea580c; --glow:#fef3c7;">
+                    <span class="accent-bar"></span>
+                    <div class="icon-badge icon-badge-sm mb-3">🏢</div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-1">財金系辦公室</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">E503 系辦 3D 室內視角，走進財金系辦公室看看。</p>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-gray-200 py-6">
+        <div class="container mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">&copy; 2026 Chih-Hsiang Hsu. Built with GitHub Pages.</p>
+            <div class="flex items-center gap-5 text-sm text-gray-400">
+                <a href="https://github.com/chadhsu226" target="_blank" class="hover:text-gray-700 transition-colors">GitHub</a>
+                <a href="#top" class="hover:text-gray-700 transition-colors">回到頂端 ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // 從早報 HTML 擷取摘要資訊
+    async function loadReportPreview() {
+        try {
+            const res = await fetch('report/morning-brief.html');
+            if (!res.ok) throw new Error('not found');
+            const html = await res.text();
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+
+            // 抓日期（從 title 或 .date 元素）
+            const dateEl = doc.querySelector('.date') || doc.querySelector('[class*="date"]');
+            const titleEl = doc.querySelector('title');
+            let dateStr = '';
+            if (dateEl) dateStr = dateEl.textContent.trim();
+            else if (titleEl) {
+                const m = titleEl.textContent.match(/\d{4}-\d{2}-\d{2}/);
+                if (m) dateStr = m[0];
+            }
+            if (dateStr) {
+                document.getElementById('report-date').textContent = '📅 ' + dateStr + '　早報';
+            }
+
+            // 抓摘要（.summary 區塊的第一段）
+            const summaryEl = doc.querySelector('.summary p') || doc.querySelector('.summary');
+            if (summaryEl) {
+                document.getElementById('report-summary').textContent = summaryEl.textContent.trim().slice(0, 200) + '...';
+            } else {
+                document.getElementById('report-summary').textContent = '今日早報已更新，點擊右上方連結查看完整內容。';
+            }
+
+            // 抓指數數據（.metric 元素）
+            const metrics = doc.querySelectorAll('.metric');
+            const indicesEl = document.getElementById('report-indices');
+            indicesEl.innerHTML = '';
+            let count = 0;
+            metrics.forEach(m => {
+                if (count >= 6) return;
+                const label = m.querySelector('.label');
+                const value = m.querySelector('.value');
+                const change = m.querySelector('.change');
+                if (!label || !value) return;
+                const isUp = m.classList.contains('up');
+                const isDown = m.classList.contains('down');
+                const chip = document.createElement('div');
+                chip.className = 'index-chip';
+                chip.innerHTML = `
+                    <div class="name">${label.textContent.trim()}</div>
+                    <div class="val">${value.textContent.trim()}
+                        ${change ? `<span class="${isUp ? 'up' : isDown ? 'down' : ''}">${change.textContent.trim()}</span>` : ''}
+                    </div>`;
+                indicesEl.appendChild(chip);
+                count++;
+            });
+
+        } catch(e) {
+            // 早報尚未上傳時的預設狀態
+            document.getElementById('report-date').textContent = '尚無今日早報';
+            document.getElementById('report-summary').textContent = '每個交易日 08:10 自動更新，請稍後再來查看。';
+            document.getElementById('report-indices').innerHTML = '';
+        }
+    }
+
+    loadReportPreview();
+    </script>
+
+</body>
+</html>

@@ -10,6 +10,12 @@
 
 ---
 
+## 2026-12-17 — Claude — 新版主頁上線（原版風格精簡版取代 index.html）
+- 做了什麼：index_v4.html 改名為 index.html 正式上線；舊主頁備份為 index_backup_20261217.html；AGENTS.md 新增「主頁內容怎麼改」說明，並規定 commit email 改用 GitHub 匿名信箱
+- 為什麼：Sean 確認採用此版；commit email 改匿名信箱亦為 Sean 決定
+- 動到的檔案：index.html、index_backup_20261217.html（新增）、index_v4.html（移除）、AGENTS.md、AGENT_LOG.md
+- Commit：（見本次 commit）
+
 ## 2026-12-17 — Claude — index_v4.html：AI 投資決策中樞獨立置頂、課程一列五張
 - 做了什麼：新增「AI 實驗室」區塊放在課程上方，AI 投資決策中樞改為單獨一張扁平寬卡（說明一行＋「進入作品集」按鈕）；課程區改為桌機一列 5 張（<1100px 3 張、手機 1 張）；原「工具、實驗室與遊戲」區改名「工具與遊戲」；導覽列加 AI 實驗室錨點
 - 為什麼：Sean 表示 AI 決策中樞是目前重要開發項目，要放在課程上方且卡片不要太厚；課程要五張一列
