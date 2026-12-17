@@ -1,0 +1,703 @@
+{
+ "_說明": "主頁 index_v2.html 的唯一資料來源。新增站台＝在 islands 加一筆；本學期課程把 current 設為 true；pages 是 Ctrl+K 搜尋與島嶼面板的頁面清單。座標 pos=桌機(1200x720)、mpos=手機(720x1200)，r=島嶼大小。 群組標籤位置：groups 的 lpos（桌機）/ mlpos（手機）。",
+ "semester": "115 學年度上學期",
+ "groups": [
+  {
+   "id": "course",
+   "name": "課程群島",
+   "en": "COURSE ISLES",
+   "for": "給修課同學",
+   "hue": "course",
+   "lpos": [
+    200,
+    665
+   ],
+   "mlpos": [
+    165,
+    195
+   ]
+  },
+  {
+   "id": "lab",
+   "name": "實驗室礁",
+   "en": "AI LAB REEF",
+   "for": "AI 金融實驗",
+   "hue": "lab",
+   "lpos": [
+    805,
+    92
+   ],
+   "mlpos": [
+    440,
+    170
+   ]
+  },
+  {
+   "id": "teach",
+   "name": "教師港",
+   "en": "TEACHERS' HARBOR",
+   "for": "給老師",
+   "hue": "teach",
+   "lpos": [
+    745,
+    548
+   ],
+   "mlpos": [
+    625,
+    680
+   ]
+  },
+  {
+   "id": "play",
+   "name": "遊樂島",
+   "en": "PLAY ISLAND",
+   "for": "放鬆一下",
+   "hue": "play",
+   "lpos": [
+    1085,
+    548
+   ],
+   "mlpos": [
+    480,
+    1080
+   ]
+  },
+  {
+   "id": "mcu",
+   "name": "管理學院群島",
+   "en": "MCU ARCHIPELAGO",
+   "for": "給高中生與訪客",
+   "hue": "mcu",
+   "lpos": [
+    1040,
+    52
+   ],
+   "mlpos": [
+    130,
+    712
+   ]
+  },
+  {
+   "id": "private",
+   "name": "私人小島",
+   "en": "PRIVATE ISLET",
+   "for": "家用",
+   "hue": "private"
+  }
+ ],
+ "islands": [
+  {
+   "id": "stat1",
+   "group": "course",
+   "icon": "📈",
+   "name": "統計學（一）",
+   "en": "Statistics I",
+   "current": true,
+   "desc": "敘述統計、機率、機率分配、抽樣分配與估計，搭配互動模擬工具與完整範例。",
+   "url": "https://chadhsu226.github.io/Statistics1/",
+   "pos": [
+    235,
+    250
+   ],
+   "mpos": [
+    150,
+    330
+   ],
+   "r": 60,
+   "pages": [
+    {
+     "t": "Chapter 1 何謂統計學？",
+     "u": "https://chadhsu226.github.io/Statistics1/ch1_what_is_statistics.html"
+    },
+    {
+     "t": "Chapter 2 圖表敘述法（一）",
+     "u": "https://chadhsu226.github.io/Statistics1/ch2_graphical_descriptive_1.html"
+    },
+    {
+     "t": "Chapter 3 圖表敘述法（二）",
+     "u": "https://chadhsu226.github.io/Statistics1/ch3_graphical_descriptive_2.html"
+    },
+    {
+     "t": "Chapter 4 數值敘述法",
+     "u": "https://chadhsu226.github.io/Statistics1/ch4_numerical_descriptive.html"
+    },
+    {
+     "t": "Chapter 5 資料蒐集與抽樣",
+     "u": "https://chadhsu226.github.io/Statistics1/ch5_data_collection_sampling.html"
+    },
+    {
+     "t": "Chapter 6 機率",
+     "u": "https://chadhsu226.github.io/Statistics1/ch6_probability.html"
+    },
+    {
+     "t": "Chapter 7 隨機變數與離散機率分配",
+     "u": "https://chadhsu226.github.io/Statistics1/ch7_discrete_rv.html"
+    },
+    {
+     "t": "Chapter 8 連續機率分配",
+     "u": "https://chadhsu226.github.io/Statistics1/ch8_continuous_dist.html"
+    },
+    {
+     "t": "Chapter 9 抽樣分配",
+     "u": "https://chadhsu226.github.io/Statistics1/ch9_sampling_dist.html"
+    },
+    {
+     "t": "Chapter 10 估計的介紹",
+     "u": "https://chadhsu226.github.io/Statistics1/ch10_estimation.html"
+    },
+    {
+     "t": "統計分配查表參考手冊",
+     "u": "https://chadhsu226.github.io/Statistics1/tables.html"
+    }
+   ]
+  },
+  {
+   "id": "stat2",
+   "group": "course",
+   "icon": "📐",
+   "name": "統計學（二）",
+   "en": "Statistics II",
+   "current": false,
+   "desc": "假設檢定、推論統計與迴歸分析，包含詳細數學推導與實務範例。",
+   "url": "https://chadhsu226.github.io/Statistics2/",
+   "pos": [
+    375,
+    345
+   ],
+   "mpos": [
+    320,
+    420
+   ],
+   "r": 50,
+   "pages": [
+    {
+     "t": "Chapter 11 假設檢定的介紹",
+     "u": "https://chadhsu226.github.io/Statistics2/ch11_hypothesistesting.html"
+    },
+    {
+     "t": "Chapter 12 單一母體的推論",
+     "u": "https://chadhsu226.github.io/Statistics2/ch12_inference_single_population.html"
+    },
+    {
+     "t": "Chapter 13 兩母體的比較推論",
+     "u": "https://chadhsu226.github.io/Statistics2/ch13_comparing_two_populations.html"
+    },
+    {
+     "t": "Chapter 14 變異數分析（ANOVA）",
+     "u": "https://chadhsu226.github.io/Statistics2/ch14_anova.html"
+    },
+    {
+     "t": "Chapter 15 卡方檢定（Chi-Square Tests）",
+     "u": "https://chadhsu226.github.io/Statistics2/ch15_chisquare.html"
+    },
+    {
+     "t": "Chapter 16 簡單線性迴歸分析",
+     "u": "https://chadhsu226.github.io/Statistics2/ch16_simple_regression.html"
+    },
+    {
+     "t": "統計分配查表參考手冊",
+     "u": "https://chadhsu226.github.io/Statistics2/tables.html"
+    },
+    {
+     "t": "卡方分配與 F 分配教學講義",
+     "u": "https://chadhsu226.github.io/Statistics2/補充_Chi-Squared&F-distribution.html"
+    }
+   ]
+  },
+  {
+   "id": "finmath",
+   "group": "course",
+   "icon": "💹",
+   "name": "財務數學",
+   "en": "Financial Mathematics",
+   "current": true,
+   "desc": "貨幣時間價值、年金、證券評價、貸款攤銷、資本預算與投資組合。每章有講義、投影片與互動儀表板（中英雙語）。",
+   "url": "https://chadhsu226.github.io/financial-math/",
+   "pos": [
+    200,
+    455
+   ],
+   "mpos": [
+    160,
+    540
+   ],
+   "r": 58,
+   "pages": [
+    {
+     "t": "CH1 貨幣的時間價值互動儀表板",
+     "u": "https://chadhsu226.github.io/financial-math/CH1_interactive.html"
+    },
+    {
+     "t": "第1章講義：貨幣的時間價值與利率基礎",
+     "u": "https://chadhsu226.github.io/financial-math/CH1_lecture.html"
+    },
+    {
+     "t": "第一章 財務數學投影片",
+     "u": "https://chadhsu226.github.io/financial-math/CH1_slides.html"
+    },
+    {
+     "t": "財務數學 CH1 隨堂測驗",
+     "u": "https://chadhsu226.github.io/financial-math/ch1-quiz.html"
+    },
+    {
+     "t": "CH2 現金流量與年金互動儀表板",
+     "u": "https://chadhsu226.github.io/financial-math/CH2_interactive.html"
+    },
+    {
+     "t": "第2章講義：現金流量與年金",
+     "u": "https://chadhsu226.github.io/financial-math/CH2_lecture.html"
+    },
+    {
+     "t": "第二章 財務數學投影片",
+     "u": "https://chadhsu226.github.io/financial-math/CH2_slides.html"
+    },
+    {
+     "t": "CH3 債券與股權評價互動儀表板",
+     "u": "https://chadhsu226.github.io/financial-math/CH3_interactive.html"
+    },
+    {
+     "t": "第3章講義：債券與股權證券的評價",
+     "u": "https://chadhsu226.github.io/financial-math/CH3_lecture.html"
+    },
+    {
+     "t": "第三章 財務數學投影片",
+     "u": "https://chadhsu226.github.io/financial-math/CH3_slides.html"
+    },
+    {
+     "t": "CH4 分期償還與貸款攤銷儀表板",
+     "u": "https://chadhsu226.github.io/financial-math/CH4_interactive.html"
+    },
+    {
+     "t": "第4章講義：分期償還與貸款攤銷",
+     "u": "https://chadhsu226.github.io/financial-math/CH4_lecture.html"
+    },
+    {
+     "t": "第四章 財務數學投影片",
+     "u": "https://chadhsu226.github.io/financial-math/CH4_slides.html"
+    },
+    {
+     "t": "CH5 資本預算互動儀表板",
+     "u": "https://chadhsu226.github.io/financial-math/CH5_interactive.html"
+    },
+    {
+     "t": "第5章講義：資本預算與長期投資決策",
+     "u": "https://chadhsu226.github.io/financial-math/CH5_lecture.html"
+    },
+    {
+     "t": "第五章 財務數學投影片",
+     "u": "https://chadhsu226.github.io/financial-math/CH5_slides.html"
+    },
+    {
+     "t": "財務數學第六章：投資組合風險互動工具",
+     "u": "https://chadhsu226.github.io/financial-math/CH6_interactive.html"
+    },
+    {
+     "t": "第6章講義：報酬、風險與投資組合量化分析",
+     "u": "https://chadhsu226.github.io/financial-math/CH6_lecture.html"
+    },
+    {
+     "t": "第六章 財務數學投影片",
+     "u": "https://chadhsu226.github.io/financial-math/CH6_slides.html"
+    }
+   ]
+  },
+  {
+   "id": "python",
+   "group": "course",
+   "icon": "🐍",
+   "name": "Python 與金融資料分析",
+   "en": "Python for Finance",
+   "current": true,
+   "desc": "從 Python 基礎、pandas 到報酬率、風險與策略回測，用真實台股資料學會讀懂與驗證程式。",
+   "url": "https://chadhsu226.github.io/python-finance/",
+   "pos": [
+    385,
+    540
+   ],
+   "mpos": [
+    380,
+    640
+   ],
+   "r": 54,
+   "pages": [
+    {
+     "t": "單元 0 課程導覽",
+     "u": "https://chadhsu226.github.io/python-finance/Unit00_Intro.html"
+    },
+    {
+     "t": "單元 1 Python 基礎（一）",
+     "u": "https://chadhsu226.github.io/python-finance/Unit01_PythonBasic.html"
+    },
+    {
+     "t": "單元 1 題庫｜Python 基礎",
+     "u": "https://chadhsu226.github.io/python-finance/Unit01_QuizBank.html"
+    },
+    {
+     "t": "單元 2 流程控制與函式",
+     "u": "https://chadhsu226.github.io/python-finance/Unit02_ControlFlow_Function.html"
+    },
+    {
+     "t": "單元 2 題庫｜流程控制與函式",
+     "u": "https://chadhsu226.github.io/python-finance/Unit02_QuizBank.html"
+    },
+    {
+     "t": "單元 3 pandas 入門",
+     "u": "https://chadhsu226.github.io/python-finance/Unit03_PandasIntro.html"
+    },
+    {
+     "t": "單元 3 題庫｜pandas 入門（橫斷面）",
+     "u": "https://chadhsu226.github.io/python-finance/Unit03_QuizBank.html"
+    },
+    {
+     "t": "單元 4 pandas 資料整理",
+     "u": "https://chadhsu226.github.io/python-finance/Unit04_PandasCleaning.html"
+    },
+    {
+     "t": "單元 4 題庫｜pandas 資料整理",
+     "u": "https://chadhsu226.github.io/python-finance/Unit04_QuizBank.html"
+    },
+    {
+     "t": "單元 5 題庫｜時間序列與報酬率",
+     "u": "https://chadhsu226.github.io/python-finance/Unit05_QuizBank.html"
+    },
+    {
+     "t": "單元 5 時間序列與報酬率",
+     "u": "https://chadhsu226.github.io/python-finance/Unit05_TimeSeries_Returns.html"
+    },
+    {
+     "t": "單元 6 風險的衡量",
+     "u": "https://chadhsu226.github.io/python-finance/Unit06_Risk.html"
+    },
+    {
+     "t": "單元 7 策略回測",
+     "u": "https://chadhsu226.github.io/python-finance/Unit07_Backtest.html"
+    }
+   ]
+  },
+  {
+   "id": "behfin",
+   "group": "course",
+   "icon": "🧠",
+   "name": "行為財務學",
+   "en": "Behavioral Finance",
+   "current": false,
+   "desc": "經典文獻導讀影片系列：市場非理性、噪音交易者與套利限制。",
+   "url": "https://chadhsu226.github.io/behavioral-finance/",
+   "pos": [
+    480,
+    200
+   ],
+   "mpos": [
+    360,
+    250
+   ],
+   "r": 42,
+   "pages": [
+    {
+     "t": "Miller：為何高風險，反而常帶來低報酬？",
+     "u": "https://chadhsu226.github.io/behavioral-finance/"
+    },
+    {
+     "t": "DeLong et al.：噪音交易者風險",
+     "u": "https://chadhsu226.github.io/behavioral-finance/"
+    },
+    {
+     "t": "Shleifer & Vishny：套利悖論",
+     "u": "https://chadhsu226.github.io/behavioral-finance/"
+    }
+   ]
+  },
+  {
+   "id": "intern",
+   "group": "course",
+   "icon": "💼",
+   "name": "企業實習",
+   "en": "Internships",
+   "current": true,
+   "desc": "系上轉發的企業實習與徵才資訊，含職缺、期間、待遇與申請截止日。",
+   "url": "https://chadhsu226.github.io/internship/",
+   "pos": [
+    540,
+    425
+   ],
+   "mpos": [
+    530,
+    520
+   ],
+   "r": 40,
+   "pages": []
+  },
+  {
+   "id": "brief",
+   "group": "lab",
+   "icon": "🗼",
+   "kind": "lighthouse",
+   "name": "早報燈塔",
+   "en": "Morning Brief",
+   "current": false,
+   "desc": "每個交易日 08:10 自動更新的台股開盤分析：美股、費半、亞股與今日看盤重點。",
+   "url": "report/morning-brief.html",
+   "pos": [
+    655,
+    105
+   ],
+   "mpos": [
+    600,
+    110
+   ],
+   "r": 24,
+   "pages": []
+  },
+  {
+   "id": "aihub",
+   "group": "lab",
+   "icon": "📊",
+   "name": "AI 投資決策中樞",
+   "en": "AI Hub · BETA",
+   "current": false,
+   "desc": "AI 金融儀表板作品集：AI 投資決策中樞（多代理 AI 決策展示，附導覽模式）與市場天文台（以真實市場資料自動更新）。",
+   "url": "https://chadhsu226.github.io/ai-hub/",
+   "pos": [
+    800,
+    215
+   ],
+   "mpos": [
+    560,
+    260
+   ],
+   "r": 54,
+   "pages": []
+  },
+  {
+   "id": "tools",
+   "group": "teach",
+   "icon": "🧰",
+   "name": "教學小工具",
+   "en": "Teaching Tools",
+   "current": false,
+   "desc": "課堂與考試實用工具：隨機座位安排與考試計時器（可投放到投影螢幕）。",
+   "url": "https://chadhsu226.github.io/teacher_tool/",
+   "pos": [
+    745,
+    430
+   ],
+   "mpos": [
+    575,
+    760
+   ],
+   "r": 44,
+   "pages": [
+    {
+     "t": "座位排列產生器",
+     "u": "https://chadhsu226.github.io/teacher_tool/seat.html"
+    },
+    {
+     "t": "考試計時器",
+     "u": "https://chadhsu226.github.io/teacher_tool/timer.html"
+    }
+   ]
+  },
+  {
+   "id": "games",
+   "group": "play",
+   "icon": "🎮",
+   "name": "Game Zone",
+   "en": "Game Zone",
+   "current": false,
+   "desc": "教學之餘的益智遊戲園地，每款都藏著一個統計或財金概念。",
+   "url": "https://chadhsu226.github.io/games/",
+   "pos": [
+    930,
+    560
+   ],
+   "mpos": [
+    430,
+    900
+   ],
+   "r": 58,
+   "pages": [
+    {
+     "t": "套利閉環 ARBITRAGE LOOP",
+     "u": "https://chadhsu226.github.io/games/arbitrage-loop.html"
+    },
+    {
+     "t": "擠兌追逐 BANK RUN",
+     "u": "https://chadhsu226.github.io/games/bank-run.html"
+    },
+    {
+     "t": "多頭衝天 BULL ASCENSION",
+     "u": "https://chadhsu226.github.io/games/bull-ascension.html"
+    },
+    {
+     "t": "複利效應 2048",
+     "u": "https://chadhsu226.github.io/games/compound-2048.html"
+    },
+    {
+     "t": "複利節拍 COMPOUND BEAT",
+     "u": "https://chadhsu226.github.io/games/compound-beat.html"
+    },
+    {
+     "t": "Crypto Breakout",
+     "u": "https://chadhsu226.github.io/games/crypto-breakout.html"
+    },
+    {
+     "t": "違約掃雷 DEFAULT SWEEPER",
+     "u": "https://chadhsu226.github.io/games/default-sweeper.html"
+    },
+    {
+     "t": "供需平衡 EQUILIBRIUM",
+     "u": "https://chadhsu226.github.io/games/equilibrium.html"
+    },
+    {
+     "t": "高爾頓落球 GALTON DROP",
+     "u": "https://chadhsu226.github.io/games/galton-drop.html"
+    },
+    {
+     "t": "Greedy Snake 貪婪之蛇",
+     "u": "https://chadhsu226.github.io/games/greedy-snake.html"
+    },
+    {
+     "t": "檢定切切樂 HYPO SLICE",
+     "u": "https://chadhsu226.github.io/games/hypo-slice.html"
+    },
+    {
+     "t": "沐茶：區間捕手 INTERVAL CATCHER",
+     "u": "https://chadhsu226.github.io/games/interval-catcher.html"
+    },
+    {
+     "t": "槓桿過街 LEVERAGE CROSSING",
+     "u": "https://chadhsu226.github.io/games/leverage-crossing.html"
+    },
+    {
+     "t": "均值回歸 MEAN REVERT",
+     "u": "https://chadhsu226.github.io/games/mean-revert.html"
+    },
+    {
+     "t": "沐茶消消樂 MU TEA MATCH",
+     "u": "https://chadhsu226.github.io/games/mu-tea-match.html"
+    },
+    {
+     "t": "星夜客運：出車賭局",
+     "u": "https://chadhsu226.github.io/games/night-dispatch.html"
+    },
+    {
+     "t": "常態飛行 NORMAL FLIGHT",
+     "u": "https://chadhsu226.github.io/games/normal-flight.html"
+    },
+    {
+     "t": "資產配置方塊 PORTFOLIO BLOCKS",
+     "u": "https://chadhsu226.github.io/games/portfolio-blocks.html"
+    },
+    {
+     "t": "疊樓大亨",
+     "u": "https://chadhsu226.github.io/games/rent-tower.html"
+    },
+    {
+     "t": "日光咖啡：尖峰時刻 SUNLIGHT RUSH",
+     "u": "https://chadhsu226.github.io/games/sunlight-rush.html"
+    }
+   ]
+  },
+  {
+   "id": "fmi",
+   "group": "mcu",
+   "icon": "🗺️",
+   "name": "財經暨管理群島",
+   "en": "Finance & Mgmt Isles",
+   "current": false,
+   "desc": "財經與管理學群的動態地圖，一覽各科系的島嶼位置與連結。",
+   "url": "clusters/finance-management-islands.html",
+   "pos": [
+    985,
+    130
+   ],
+   "mpos": [
+    130,
+    820
+   ],
+   "r": 40,
+   "pages": []
+  },
+  {
+   "id": "fi",
+   "group": "mcu",
+   "icon": "🏝️",
+   "name": "財經群島",
+   "en": "Finance Isles",
+   "current": false,
+   "desc": "聚焦財經學群的動態地圖，認識財金、會計、經濟等科系。",
+   "url": "clusters/finance-islands.html",
+   "pos": [
+    1110,
+    235
+   ],
+   "mpos": [
+    270,
+    960
+   ],
+   "r": 32,
+   "pages": []
+  },
+  {
+   "id": "campus",
+   "group": "mcu",
+   "icon": "🏫",
+   "name": "銘傳管理學院",
+   "en": "MCU Campus Tour",
+   "current": false,
+   "desc": "銘傳大學管理學院互動校園導覽，認識系所特色與學習環境。",
+   "url": "clusters/mcu-campus-tour.html",
+   "pos": [
+    975,
+    300
+   ],
+   "mpos": [
+    110,
+    1060
+   ],
+   "r": 44,
+   "pages": []
+  },
+  {
+   "id": "office",
+   "group": "mcu",
+   "icon": "🏢",
+   "name": "財金系辦公室",
+   "en": "Finance Dept Office",
+   "current": false,
+   "desc": "E503 系辦 3D 室內視角（聖誕版），走進財金系辦公室看看。",
+   "url": "clusters/finance-dept-office_xmas.html",
+   "pos": [
+    1095,
+    375
+   ],
+   "mpos": [
+    300,
+    1095
+   ],
+   "r": 30,
+   "pages": []
+  },
+  {
+   "id": "amc10",
+   "group": "private",
+   "icon": "🧮",
+   "name": "AMC 10",
+   "en": "Math for my son",
+   "current": false,
+   "lock": true,
+   "desc": "AMC 10 系統講義 18 章與教學短片。需輸入密碼。",
+   "url": "https://chadhsu226.github.io/amc10/",
+   "pos": [
+    650,
+    600
+   ],
+   "mpos": [
+    625,
+    1090
+   ],
+   "r": 22,
+   "pages": []
+  }
+ ]
+}

@@ -10,6 +10,13 @@
 
 ---
 
+## 2026-12-17 — Claude — 新主頁預覽版 index_v2.html（群島地圖風）＋ sites.json
+- 做了什麼：新增 index_v2.html（SVG 群島地圖、島嶼資訊面板、頂部早報指數跑馬燈、「本學期」區塊與實習近期截止、完整目錄、Ctrl+K 全站講義搜尋、深淺色切換、手機版直式地圖）與 sites.json（所有島嶼、群組、座標與 76 個頁面的搜尋索引）。不使用 Tailwind CDN。
+- 為什麼：Sean 覺得現行主頁太像清單、對象混雜、早報卡太佔位置；選定群島地圖風改版。現行 index.html 未動，確認後再切換。
+- 之後維護：新增站台/講義只改 sites.json（pages 陣列）；本學期課程改 current；早報指數直接讀 report/morning-brief.html 的 .metric-card；實習截止日於前端讀 internship/index.html 的 INTERNSHIPS 陣列。
+- 動到的檔案：index_v2.html、sites.json（新增）、AGENT_LOG.md
+- Commit：（見本次 commit）
+
 ## 2026-12-15 — Claude — AI hub 卡片拿掉「需密碼」標籤
 - 做了什麼：首頁 AI 實驗室卡片的標籤從「BETA · 需密碼」改為「BETA」
 - 為什麼：Sean 指示；ai-hub 作品集首頁將不再設密碼，改由各作品各自設密碼

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>許智翔的群島 | Chad's Archipelago</title>
+<meta name="description" content="許智翔（銘傳大學財務金融學系）的課程講義、教學工具、AI 金融實驗與遊戲入口。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('chad-theme')}catch(e){}
+if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+document.documentElement.setAttribute('data-theme',t);})();
+</script>
+<style>
+:root{
+  --f-display:"LXGW WenKai TC","Kaiti TC","STKaiti",serif;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+[data-theme="light"]{
+  --bg:#eef3f1; --paper:#fbfaf6; --ink:#1c2b33; --muted:#5d6d73; --line:#d3dfdc; --top-bg:rgba(238,243,241,.82);
+  --accent:#c4573b; --up:#1f8a4c; --down:#c63b34;
+  --sea:#cfe2e1; --wave:#b3d0d0; --grat:#b9d2d1; --shoal:#e2eee8; --shoal-line:#9fc3bf; --sand:#efe1bb;
+  --shadow:rgba(40,70,80,.28); --land-edge:rgba(28,43,51,.18); --label-bg:rgba(251,250,246,.9); --group-ink:#3e5a63;
+  --rock:#9a9486; --beam:rgba(255,214,120,.55);
+  --l-course:#8fbf8a; --h-course:#b6d7a9; --l-lab:#7fa8c9; --h-lab:#abc8de; --l-teach:#d6a85c; --h-teach:#e9c98d;
+  --l-play:#d98b7a; --h-play:#ecb4a5; --l-mcu:#a593c4; --h-mcu:#c7badd; --l-private:#9aa5ad; --h-private:#c2cacf;
+}
+[data-theme="dark"]{
+  --bg:#0a1620; --paper:#10202b; --ink:#e4edef; --muted:#8ca1a9; --line:#203644; --top-bg:rgba(10,22,32,.8);
+  --accent:#ec8a63; --up:#4fc27f; --down:#f0706a;
+  --sea:#0d2230; --wave:#16364a; --grat:#173344; --shoal:#13303f; --shoal-line:#2b5868; --sand:#4a4634;
+  --shadow:rgba(0,0,0,.55); --land-edge:rgba(255,255,255,.1); --label-bg:rgba(16,32,43,.88); --group-ink:#8fb3bd;
+  --rock:#5d5a52; --beam:rgba(255,220,140,.42);
+  --l-course:#4f7f56; --h-course:#6d9b6f; --l-lab:#3f6888; --h-lab:#5a86a7; --l-teach:#8c6c35; --h-teach:#ab894d;
+  --l-play:#8d5046; --h-play:#ab6b5f; --l-mcu:#605386; --h-mcu:#7d70a4; --l-private:#4b565e; --h-private:#67737b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.mono{font-family:var(--f-mono)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+
+/* ===== Top bar ===== */
+.top{position:sticky;top:0;z-index:40;background:var(--top-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:500 13px var(--f-mono)}
+.brand b{font:700 18px var(--f-display);letter-spacing:.04em}
+.brand small{display:block;font:11px var(--f-mono);color:var(--muted);line-height:1.1}
+.ticker{display:flex;align-items:center;gap:10px;min-width:0;height:34px;border:1px solid var(--line);border-radius:999px;background:var(--paper);padding:0 4px 0 4px;overflow:hidden}
+.t-tag{flex:none;font:500 12px var(--f-mono);background:var(--ink);color:var(--bg);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.t-tag:hover{background:var(--accent)}
+.t-view{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.t-track{display:inline-flex;gap:26px;white-space:nowrap;font:12.5px var(--f-mono);padding-left:8px;animation:tick var(--dur,60s) linear infinite}
+.ticker:hover .t-track{animation-play-state:paused}
+.t-item b{font-weight:500;color:var(--muted);margin-right:6px;font-family:var(--f-body)}
+.t-item .up{color:var(--up)} .t-item .down{color:var(--down)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.acts{display:flex;align-items:center;gap:8px}
+.ib{height:34px;min-width:34px;border:1px solid var(--line);background:var(--paper);border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;cursor:pointer;font-size:14px;transition:border-color .2s,transform .2s}
+.ib:hover{border-color:var(--accent);transform:translateY(-1px)}
+.ib kbd{font:11px var(--f-mono);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+
+/* ===== Map ===== */
+.mapsec{margin-top:18px}
+.map{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(20,50,60,.45);background:var(--sea)}
+.map svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.cartouche{position:absolute;top:18px;left:18px;max-width:330px;background:var(--label-bg);border:1px solid var(--line);border-radius:16px;padding:14px 18px 12px;box-shadow:0 12px 30px -18px rgba(0,0,0,.35)}
+.cartouche .k{font:11px var(--f-mono);letter-spacing:.2em;color:var(--accent)}
+.cartouche h1{margin:2px 0 2px;font:700 30px/1.2 var(--f-display);letter-spacing:.06em}
+.cartouche p{margin:0;font-size:13px;color:var(--muted)}
+.cartouche p kbd{font:11px var(--f-mono);border:1px solid var(--line);border-radius:4px;padding:0 4px;background:var(--paper)}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 2px 0}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px 4px 9px;font-size:13px;cursor:pointer;transition:border-color .2s,background .2s}
+.chip i{width:11px;height:11px;border-radius:50%;background:var(--land);box-shadow:0 0 0 2px var(--sand)}
+.chip small{color:var(--muted);font-size:12px}
+.chip.on{border-color:var(--ink)}
+.legend .sp{flex:1}
+.legend a.more{font-size:13px;color:var(--muted)} .legend a.more:hover{color:var(--accent)}
+
+/* SVG classes */
+.wave{fill:none;stroke:var(--wave);stroke-width:1.6;stroke-linecap:round}
+.grat{stroke:var(--grat);stroke-width:1;stroke-dasharray:2 7}
+.gratl{fill:var(--muted);font:10px var(--f-mono);opacity:.65}
+.route{fill:none;stroke:var(--group-ink);stroke-width:1.6;stroke-dasharray:1 9;stroke-linecap:round;opacity:.45;animation:sail 14s linear infinite}
+@keyframes sail{to{stroke-dashoffset:-100}}
+.g-course{--land:var(--l-course);--hill:var(--h-course)} .g-lab{--land:var(--l-lab);--hill:var(--h-lab)}
+.g-teach{--land:var(--l-teach);--hill:var(--h-teach)} .g-play{--land:var(--l-play);--hill:var(--h-play)}
+.g-mcu{--land:var(--l-mcu);--hill:var(--h-mcu)} .g-private{--land:var(--l-private);--hill:var(--h-private)}
+.isl{cursor:pointer;outline:none;transition:opacity .35s}
+.isl .shoal{fill:var(--shoal)}
+.isl .contour{fill:none;stroke:var(--shoal-line);stroke-dasharray:3 6;vector-effect:non-scaling-stroke}
+.isl .shadow{fill:var(--shadow);filter:url(#soft);transition:opacity .3s,transform .3s}
+.isl .body{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.isl:hover .body,.isl:focus-visible .body,.isl.on .body{transform:translateY(-7px)}
+.isl:hover .shadow,.isl.on .shadow{opacity:.55}
+.isl .sand{fill:var(--sand)}
+.isl .land{fill:var(--land);stroke:var(--land-edge);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.isl .hill{fill:var(--hill)}
+.isl .ico{text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.isl.arch .land,.isl.arch .hill{filter:saturate(.45)}
+.isl .sel{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:5 7;opacity:0;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center}
+.isl.on .sel,.isl:focus-visible .sel{opacity:1;animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flagpole{stroke:var(--ink);stroke-width:1.6}
+.pennant{fill:var(--accent);transform-box:fill-box;transform-origin:left center;animation:flap 2.4s ease-in-out infinite}
+@keyframes flap{50%{transform:skewY(8deg) scaleX(.86)}}
+.rock{fill:var(--rock)}
+.tower{fill:#fbfaf6;stroke:var(--ink);stroke-width:1.2}
+.stripe{fill:var(--accent)}
+.lamp{fill:#ffd76a;stroke:var(--ink);stroke-width:1}
+.beam{fill:url(#beamGrad);transform-box:fill-box;transform-origin:center;animation:spin 9s linear infinite;pointer-events:none}
+.compass circle{fill:none;stroke:var(--group-ink);opacity:.5}
+.compass .s1{fill:var(--group-ink);opacity:.75} .compass .s2{fill:var(--paper);stroke:var(--group-ink);stroke-width:1}
+.compass text{fill:var(--group-ink);font:600 13px var(--f-mono);text-anchor:middle}
+.boat .hull{fill:var(--ink)} .boat .sail{fill:var(--paper);stroke:var(--ink);stroke-width:1}
+.gl{font:700 25px var(--f-display);letter-spacing:.32em;fill:var(--group-ink);opacity:.6;text-anchor:middle;pointer-events:none}
+.gle{font:10.5px var(--f-mono);letter-spacing:.22em;fill:var(--group-ink);opacity:.55;text-anchor:middle;pointer-events:none}
+.lbl{cursor:pointer;transition:opacity .35s}
+.lbl .lbg{fill:var(--label-bg);stroke:var(--line);stroke-width:1}
+.lbl .ln{font:700 16.5px var(--f-display);fill:var(--ink);text-anchor:middle;letter-spacing:.03em}
+.lbl .le{font:10px var(--f-mono);fill:var(--muted);text-anchor:middle;letter-spacing:.06em}
+.lbl .le .cur{fill:var(--accent);font-weight:500}
+svg.m .gl{font-size:28px} svg.m .gle{font-size:14px}
+svg.m .lbl .ln{font-size:24px} svg.m .lbl .le{font-size:14px}
+svg[data-focus] .isl:not(.f),svg[data-focus] .lbl:not(.f){opacity:.22}
+
+/* ===== Panel ===== */
+.scrim{position:fixed;inset:0;background:rgba(5,15,20,.35);opacity:0;pointer-events:none;transition:opacity .3s;z-index:55}
+.scrim.show{opacity:1;pointer-events:auto}
+#panel{position:fixed;z-index:60;top:72px;right:16px;bottom:16px;width:410px;max-width:calc(100vw - 32px);background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 70px -30px rgba(0,0,0,.45);transform:translateX(calc(100% + 40px));transition:transform .4s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column;overflow:hidden}
+#panel.show{transform:none}
+#panel:not(.show){visibility:hidden;transition:transform .4s cubic-bezier(.2,.9,.3,1),visibility 0s .4s}
+.p-top{padding:20px 22px 16px;border-bottom:1px solid var(--line);position:relative}
+.p-x{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:18px;line-height:1}
+.p-x:hover{border-color:var(--accent)}
+.p-grp{font:11px var(--f-mono);letter-spacing:.18em;color:var(--muted);display:flex;align-items:center;gap:7px}
+.p-grp i{width:9px;height:9px;border-radius:50%;background:var(--land)}
+.p-head{display:flex;gap:14px;align-items:center;margin:12px 0 10px}
+.p-ico{width:58px;height:58px;flex:none;border-radius:18px;display:grid;place-items:center;font-size:30px;background:var(--land);box-shadow:inset 0 -6px 0 rgba(0,0,0,.08),0 0 0 4px var(--sand)}
+.p-head h2{margin:0;font:700 25px/1.25 var(--f-display);padding-right:30px}
+.p-en{font:12px var(--f-mono);color:var(--muted)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font:11px var(--f-mono);border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--muted)}
+.tag.cur{color:var(--accent);border-color:var(--accent)}
+.p-desc{margin:10px 0 14px;font-size:14.5px;color:var(--ink)}
+.go{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border-radius:12px;padding:9px 18px;font-weight:500;font-size:14px;transition:background .2s,transform .2s}
+.go:hover{background:var(--accent);transform:translateY(-1px)}
+.p-body{flex:1;overflow:auto;padding:14px 22px 22px}
+.p-body h3{font:11px var(--f-mono);letter-spacing:.18em;color:var(--muted);margin:6px 0 8px;font-weight:500}
+.p-filter{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:7px 12px;margin-bottom:8px;font-size:13.5px;color:var(--ink);outline:none}
+.p-filter:focus{border-color:var(--accent)}
+.plink{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;font-size:14px;transition:background .15s}
+.plink:hover{background:var(--bg)}
+.plink .kind{flex:none;font:10.5px var(--f-mono);width:44px;text-align:center;border-radius:6px;padding:1px 0;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.plink .t{flex:1;min-width:0}
+.plink .ar{color:var(--muted);font-size:12px}
+.metric{display:flex;justify-content:space-between;gap:10px;padding:6px 2px;border-bottom:1px dashed var(--line);font-size:13.5px}
+.metric span:last-child{font-family:var(--f-mono)}
+.up{color:var(--up)} .down{color:var(--down)}
+.job{padding:9px 2px;border-bottom:1px dashed var(--line);font-size:13.5px}
+.job b{font-weight:500}
+.job .d{font:12px var(--f-mono);color:var(--muted)}
+.job .d.hot{color:var(--accent)}
+.empty{color:var(--muted);font-size:13.5px;padding:8px 2px}
+
+/* ===== Sections ===== */
+.sec{margin-top:54px}
+.sec-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.kicker{font:11px var(--f-mono);letter-spacing:.22em;color:var(--accent)}
+.sec-h h2{margin:0;font:700 26px var(--f-display);letter-spacing:.04em}
+.sec-h p{margin:0;color:var(--muted);font-size:14px}
+.now-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;transition:transform .25s,box-shadow .25s,border-color .25s;overflow:hidden}
+.card:hover{transform:translateY(-3px);box-shadow:0 20px 40px -26px rgba(0,0,0,.4);border-color:var(--land)}
+.card::before{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--land);opacity:.18}
+.card .ch{display:flex;align-items:center;gap:12px}
+.card .ci{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--land);box-shadow:0 0 0 3px var(--sand)}
+.card h3{margin:0;font:700 19px var(--f-display)}
+.card .ce{font:11px var(--f-mono);color:var(--muted)}
+.card p{margin:0;font-size:13.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .row{display:flex;gap:8px;margin-top:auto;padding-top:6px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:13px;background:var(--bg);cursor:pointer;transition:border-color .2s,color .2s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.pri:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.card .meta{margin-left:auto;font:11px var(--f-mono);color:var(--muted)}
+.atlas{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.ag{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px 14px 10px}
+.ag-h{display:flex;align-items:center;gap:9px;padding:0 6px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.ag-h i{width:11px;height:11px;border-radius:50%;background:var(--land);box-shadow:0 0 0 3px var(--sand)}
+.ag-h b{font:700 17px var(--f-display)}
+.ag-h small{margin-left:auto;color:var(--muted);font-size:12px}
+.arow{display:flex;align-items:center;gap:10px;padding:7px 6px;border-radius:10px;font-size:14.5px;transition:background .15s}
+.arow:hover{background:var(--bg)}
+.arow .tg{margin-left:auto}
+footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 30px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}
+footer a:hover{color:var(--accent)}
+
+/* ===== Search ===== */
+#search{position:fixed;inset:0;z-index:80;background:rgba(5,15,20,.42);display:flex;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;opacity:0;pointer-events:none;transition:opacity .2s}
+#search.show{opacity:1;pointer-events:auto}
+.s-box{width:640px;max-width:100%;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);overflow:hidden;transform:translateY(-8px);transition:transform .25s}
+#search.show .s-box{transform:none}
+.s-in{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.s-in span{font-size:20px;color:var(--muted)}
+.s-in input{flex:1;border:0;outline:0;background:transparent;font-size:17px;color:var(--ink);font-family:var(--f-body);min-width:0}
+.s-in kbd{font:11px var(--f-mono);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.s-res{max-height:52vh;overflow:auto;padding:8px}
+.sr{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;cursor:pointer}
+.sr.sel{background:var(--bg);box-shadow:inset 3px 0 0 var(--accent)}
+.sr .si{width:32px;height:32px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:16px;background:var(--land)}
+.sr .st{flex:1;min-width:0}
+.sr .st div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.5px}
+.sr .st small{color:var(--muted);font-size:12px}
+.sr mark{background:transparent;color:var(--accent);font-weight:700}
+.sr .kind{font:10.5px var(--f-mono);color:var(--muted)}
+.s-foot{padding:9px 18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+
+@media (max-width:760px){
+  .top .wrap{grid-template-columns:1fr auto;grid-template-areas:"brand acts" "tick tick";height:auto;padding-top:9px;padding-bottom:9px;gap:9px}
+  .brand{grid-area:brand}.acts{grid-area:acts}.ticker{grid-area:tick}
+  .brand small{display:none}
+  .ib .lbl-s,.ib kbd{display:none}
+  .cartouche{position:static;max-width:none;margin-bottom:12px;border-radius:18px}
+  .cartouche h1{font-size:26px}
+  .map{border-radius:20px}
+  #panel{top:auto;left:0;right:0;bottom:0;width:auto;max-width:none;height:78vh;border-radius:22px 22px 0 0;transform:translateY(105%)}
+  .sec{margin-top:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .t-view{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="回到頂端">
+      <span class="logo">CH</span>
+      <span><b>許智翔的群島</b><small>chadhsu226.github.io</small></span>
+    </a>
+    <div class="ticker" aria-label="今日早報指數">
+      <a class="t-tag" href="report/morning-brief.html" target="_blank" rel="noopener" id="t-tag">早報</a>
+      <div class="t-view"><div class="t-track" id="t-track"><span class="t-item" style="color:var(--muted)">正在載入今日早報…</span></div></div>
+    </div>
+    <div class="acts">
+      <button class="ib" id="btn-search" type="button" aria-label="搜尋（Ctrl K）">⌕ <span class="lbl-s">搜尋</span> <kbd>Ctrl K</kbd></button>
+      <button class="ib" id="btn-theme" type="button" aria-label="切換深色/淺色">☾</button>
+      <a class="ib" href="https://github.com/chadhsu226" target="_blank" rel="noopener" aria-label="GitHub">GH ↗</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap mapsec">
+    <div class="map" id="map">
+      <div class="cartouche">
+        <div class="k">CHAD'S ARCHIPELAGO · 統計 × 財金 × 教學</div>
+        <h1>許智翔的群島</h1>
+        <p>點一座島，看看島上有什麼。<br>想直接找講義？按 <kbd>Ctrl</kbd> <kbd>K</kbd> 搜尋。</p>
+      </div>
+      <svg id="svg" viewBox="0 0 1200 720" role="img" aria-label="群島地圖：每座島是一個課程或工具站"></svg>
+    </div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="wrap sec" id="now">
+    <div class="sec-h"><span class="kicker">本學期 / NOW</span><h2 id="sem">本學期</h2><p>這學期正在上的課與近期截止日</p></div>
+    <div class="now-grid" id="now-grid"></div>
+  </section>
+
+  <section class="wrap sec" id="atlas">
+    <div class="sec-h"><span class="kicker">目錄 / ATLAS INDEX</span><h2>所有島嶼</h2><p>不想看地圖的話，這裡是完整清單</p></div>
+    <div class="atlas" id="atlas-grid"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 許智翔 Chih-Hsiang Hsu · 銘傳大學財務金融學系</span>
+    <span class="mono"><a href="https://github.com/chadhsu226" target="_blank" rel="noopener">GitHub</a> · Built with GitHub Pages · <a href="#top">回到頂端 ↑</a></span>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside id="panel" aria-hidden="true" aria-label="島嶼資訊">
+  <div class="p-top">
+    <button class="p-x" id="p-x" type="button" aria-label="關閉">×</button>
+    <div class="p-grp" id="p-grp"></div>
+    <div class="p-head"><span class="p-ico" id="p-ico"></span><div><h2 id="p-name"></h2><div class="p-en" id="p-en"></div></div></div>
+    <div class="tags" id="p-tags"></div>
+    <p class="p-desc" id="p-desc"></p>
+    <a class="go" id="p-go" target="_blank" rel="noopener">前往 <span>→</span></a>
+  </div>
+  <div class="p-body" id="p-body"></div>
+</aside>
+
+<div id="search" aria-hidden="true">
+  <div class="s-box" role="dialog" aria-label="搜尋">
+    <div class="s-in"><span>⌕</span><input id="s-input" type="text" autocomplete="off" placeholder="搜尋講義、工具、遊戲…（例：迴歸、年金、pandas）"><kbd>Esc</kbd></div>
+    <div class="s-res" id="s-res"></div>
+    <div class="s-foot mono">↑↓ 選擇 · Enter 開啟 · Esc 關閉</div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var BASE='https://chadhsu226.github.io/';
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var mq=window.matchMedia('(max-width: 760px)');
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var DATA=null,GROUPS={},ISL={},BRIEF=null,JOBS=null,CUR=null;
+
+/* ---------- theme ---------- */
+var root=document.documentElement,tb=$('#btn-theme');
+function syncTheme(){tb.textContent=root.getAttribute('data-theme')==='dark'?'☀':'☾'}
+tb.addEventListener('click',function(){
+  var t=root.getAttribute('data-theme')==='dark'?'light':'dark';
+  root.setAttribute('data-theme',t);try{localStorage.setItem('chad-theme',t)}catch(e){}
+  syncTheme();
+});
+syncTheme();
+
+/* ---------- helpers ---------- */
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function blob(seed,r){
+  var R=rng(seed),n=16,p1=R()*6.28,p2=R()*6.28,p3=R()*6.28,sx=1+(R()-.5)*.28,pts=[];
+  for(var i=0;i<n;i++){
+    var a=i/n*Math.PI*2,k=1+.15*Math.sin(2*a+p1)+.09*Math.sin(3*a+p2)+.05*Math.sin(5*a+p3)+(R()-.5)*.08;
+    pts.push([Math.cos(a)*r*k*sx,Math.sin(a)*r*k/sx]);
+  }
+  var f=function(v){return v.toFixed(1)},d='M'+f(pts[0][0])+' '+f(pts[0][1]);
+  for(i=0;i<n;i++){
+    var a0=pts[(i-1+n)%n],b=pts[i],c=pts[(i+1)%n],e=pts[(i+2)%n];
+    d+='C'+f(b[0]+(c[0]-a0[0])/6)+' '+f(b[1]+(c[1]-a0[1])/6)+' '+f(c[0]-(e[0]-b[0])/6)+' '+f(c[1]-(e[1]-b[1])/6)+' '+f(c[0])+' '+f(c[1]);
+  }
+  return d+'Z';
+}
+function todayTPE(){return new Date(Date.now()+8*3600e3).toISOString().slice(0,10)}
+function kindOf(p){
+  var u=p.u.toLowerCase(),t=p.t;
+  if(/quiz/.test(u)||/題庫|測驗/.test(t))return'題庫';
+  if(/_slides/.test(u))return'投影片';
+  if(/_interactive/.test(u)||/儀表板|互動/.test(t))return'互動';
+  if(/tables/.test(u))return'查表';
+  if(/games\//.test(u))return'遊戲';
+  if(/teacher_tool/.test(u))return'工具';
+  if(/behavioral/.test(u))return'影片';
+  return'講義';
+}
+function abs(u){return /^https?:/.test(u)?u:u}
+
+/* ---------- map ---------- */
+var svg=$('#svg');
+function renderMap(){
+  var m=mq.matches,W=m?720:1200,H=m?1200:720,o=[];
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  svg.setAttribute('class',m?'m':'d');
+  o.push('<defs>',
+    '<pattern id="waves" width="130" height="70" patternUnits="userSpaceOnUse"><path class="wave" d="M12 22q6-5 12 0t12 0"/><path class="wave" d="M78 56q6-5 12 0t12 0"/></pattern>',
+    '<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>',
+    '<linearGradient id="beamGrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="var(--beam)" stop-opacity="0"/><stop offset=".08" stop-color="var(--beam)"/><stop offset=".5" stop-color="var(--beam)" stop-opacity=".25"/><stop offset=".92" stop-color="var(--beam)"/><stop offset="1" stop-color="var(--beam)" stop-opacity="0"/></linearGradient>',
+    '<radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></radialGradient>',
+    '</defs>');
+  o.push('<rect width="'+W+'" height="'+H+'" fill="var(--sea)"/><rect width="'+W+'" height="'+H+'" fill="url(#waves)"/>');
+  // graticule
+  var step=150,x,y,lon=121.3,lat=25.3;
+  for(x=step;x<W;x+=step){o.push('<line class="grat" x1="'+x+'" y1="0" x2="'+x+'" y2="'+H+'"/><text class="gratl" x="'+(x+5)+'" y="'+(H-8)+'">'+(lon+x/step*.05).toFixed(2)+'°E</text>')}
+  for(y=step;y<H;y+=step){o.push('<line class="grat" x1="0" y1="'+y+'" x2="'+W+'" y2="'+y+'"/><text class="gratl" x="'+(W-6)+'" y="'+(y-5)+'" text-anchor="end">'+(lat-y/step*.05).toFixed(2)+'°N</text>')}
+  // routes
+  DATA.groups.forEach(function(g){
+    var is=DATA.islands.filter(function(i){return i.group===g.id});
+    for(var k=0;k+1<is.length;k++){
+      var a=is[k][m?'mpos':'pos'],b=is[k+1][m?'mpos':'pos'],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1];
+      o.push('<path class="route" d="M'+a[0]+' '+a[1]+'Q'+(mx-dy*.22).toFixed(0)+' '+(my+dx*.22).toFixed(0)+' '+b[0]+' '+b[1]+'"/>');
+    }
+  });
+  // islands
+  var labels=[];
+  DATA.islands.forEach(function(i){
+    var p=i[m?'mpos':'pos'],r=i.r,s=hash(i.id),d=blob(s,r),g=GROUPS[i.group];
+    var cls='isl g-'+g.hue+(i.current?' cur':'')+(i.group==='course'&&!i.current?' arch':'');
+    var aria=i.name+'，'+g.name;
+    if(i.kind==='lighthouse'){
+      o.push('<g class="'+cls+'" data-id="'+i.id+'" tabindex="0" role="button" aria-label="'+esc(aria)+'" transform="translate('+p[0]+' '+p[1]+')">',
+        '<path class="shoal" d="'+d+'" transform="scale(1.7)"/>',
+        '<g transform="translate(0 -50)"><g class="beam"><path d="M0 0L170 -26L170 26Z"/><path d="M0 0L-170 -26L-170 26Z"/></g></g>',
+        '<ellipse class="shadow" cx="0" cy="8" rx="'+r*1.1+'" ry="'+r*.8+'"/>',
+        '<g class="body"><path class="rock" d="'+d+'"/>',
+        '<path class="tower" d="M-8 0L8 0L5 -44L-5 -44Z"/><path class="stripe" d="M-7.2 -10L7.2 -10L6.5 -18L-6.5 -18Z"/><path class="stripe" d="M-5.9 -28L5.9 -28L5.4 -36L-5.4 -36Z"/>',
+        '<rect class="lamp" x="-6" y="-53" width="12" height="9" rx="1.5"/><path class="tower" d="M-8 -53L8 -53L0 -61Z"/></g>',
+        '<circle class="sel" r="'+r*1.6+'"/></g>');
+    }else{
+      var fl=i.current?'<g transform="translate('+(r*.42).toFixed(0)+' '+(-r*.62).toFixed(0)+')"><line class="flagpole" x1="0" y1="0" x2="0" y2="-26"/><path class="pennant" d="M0 -26L17 -21L0 -15Z"/></g>':'';
+      var lk=i.lock?'<text class="ico" x="'+(r*.62).toFixed(0)+'" y="'+(-r*.55).toFixed(0)+'" font-size="'+(r*.55).toFixed(0)+'">🔒</text>':'';
+      o.push('<g class="'+cls+'" data-id="'+i.id+'" tabindex="0" role="button" aria-label="'+esc(aria)+'" transform="translate('+p[0]+' '+p[1]+')">',
+        '<path class="shoal" d="'+d+'" transform="scale(1.52)"/>',
+        '<path class="contour" d="'+d+'" transform="scale(1.28)"/>',
+        '<ellipse class="shadow" cx="0" cy="'+(r*.18).toFixed(0)+'" rx="'+(r*1.05).toFixed(0)+'" ry="'+(r*.85).toFixed(0)+'"/>',
+        '<g class="body"><path class="sand" d="'+d+'" transform="scale(1.1)"/><path class="land" d="'+d+'"/>',
+        '<path class="hill" d="'+blob(s+7,r)+'" transform="translate('+(-r*.12).toFixed(1)+' '+(-r*.16).toFixed(1)+') scale(.55)"/>',
+        '<text class="ico" y="'+(r*.06).toFixed(0)+'" font-size="'+(r*.7).toFixed(0)+'">'+i.icon+'</text>',fl,lk,'</g>',
+        '<circle class="sel" r="'+(r*1.42).toFixed(0)+'"/></g>');
+    }
+    var ly=p[1]+(i.kind==='lighthouse'?r*1.35:r*1.14)+(m?30:22);
+    labels.push('<g class="lbl" data-id="'+i.id+'" transform="translate('+p[0]+' '+ly.toFixed(0)+')"><rect class="lbg" rx="9"/><text class="ln" y="0">'+esc(i.name)+'</text><text class="le" y="'+(m?22:16)+'">'+esc(i.en)+(i.current?'<tspan class="cur"> · 本學期</tspan>':'')+'</text></g>');
+  });
+  // ferry (desktop)
+  if(!m&&!reduce){
+    o.push('<path id="ferry" fill="none" d="M598 150C606 300 616 470 664 566S790 702 900 706S1100 690 1170 600"/>',
+      '<g class="boat"><path class="hull" d="M-10 0L10 0L6 6L-6 6Z"/><path class="sail" d="M0 -1L0 -16L9 -2Z"/>',
+      '<animateMotion dur="70s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#ferry"/></animateMotion></g>');
+  }
+  // compass
+  var cp=m?[628,1000]:[1138,652];
+  o.push('<g class="compass" transform="translate('+cp[0]+' '+cp[1]+')"><circle r="34"/><circle r="27" stroke-dasharray="2 4"/>',
+    '<path class="s2" d="M0 -32L6 -6L32 0L6 6L0 32L-6 6L-32 0L-6 -6Z"/><path class="s1" d="M0 -32L6 -6L0 0ZM32 0L6 6L0 0ZM0 32L-6 6L0 0ZM-32 0L-6 -6L0 0Z"/>',
+    '<text y="-41">N</text></g>');
+  // group labels
+  DATA.groups.forEach(function(g){
+    var lp=g[m?'mlpos':'lpos'];if(!lp)return;
+    o.push('<g class="glg" data-g="'+g.id+'"><text class="gl" x="'+lp[0]+'" y="'+lp[1]+'">'+esc(g.name)+'</text><text class="gle" x="'+lp[0]+'" y="'+(lp[1]+(m?24:18))+'">'+esc(g.en)+'</text></g>');
+  });
+  o.push(labels.join(''));
+  svg.innerHTML=o.join('');
+  fitLabels();
+  if(CUR){var e=svg.querySelector('.isl[data-id="'+CUR+'"]');if(e)e.classList.add('on')}
+}
+function fitLabels(){
+  svg.querySelectorAll('.lbl').forEach(function(l){
+    var t=l.querySelectorAll('text'),w=0,top=1e9,bot=-1e9;
+    t.forEach(function(x){try{var b=x.getBBox();w=Math.max(w,b.width);top=Math.min(top,b.y);bot=Math.max(bot,b.y+b.height)}catch(e){}});
+    if(!w)return;
+    var rc=l.querySelector('rect'),px=12,py=6;
+    rc.setAttribute('x',(-w/2-px).toFixed(1));rc.setAttribute('y',(top-py).toFixed(1));
+    rc.setAttribute('width',(w+px*2).toFixed(1));rc.setAttribute('height',(bot-top+py*2).toFixed(1));
+  });
+}
+svg.addEventListener('click',function(e){
+  var t=e.target.closest('.isl,.lbl');if(t)openPanel(t.getAttribute('data-id'));
+});
+svg.addEventListener('keydown',function(e){
+  var t=e.target.closest&&e.target.closest('.isl');
+  if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPanel(t.getAttribute('data-id'))}
+});
+
+/* ---------- legend ---------- */
+var focusG=null;
+function renderLegend(){
+  var h=DATA.groups.map(function(g){
+    return '<button type="button" class="chip g-'+g.hue+'" data-g="'+g.id+'"><i></i>'+esc(g.name)+' <small>'+esc(g['for'])+'</small></button>';
+  }).join('');
+  $('#legend').innerHTML=h+'<span class="sp"></span><a class="more" href="#atlas">清單模式 ↓</a>';
+  $('#legend').addEventListener('click',function(e){
+    var c=e.target.closest('.chip');if(!c)return;
+    var g=c.getAttribute('data-g');focusG=focusG===g?null:g;applyFocus();
+  });
+}
+function applyFocus(){
+  document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-g')===focusG)});
+  if(!focusG){svg.removeAttribute('data-focus');svg.querySelectorAll('.f').forEach(function(x){x.classList.remove('f')});return}
+  svg.setAttribute('data-focus',focusG);
+  svg.querySelectorAll('.isl,.lbl').forEach(function(x){x.classList.toggle('f',ISL[x.getAttribute('data-id')].group===focusG)});
+}
+
+/* ---------- panel ---------- */
+var panel=$('#panel'),scrim=$('#scrim');
+function openPanel(id){
+  var i=ISL[id];if(!i)return;var g=GROUPS[i.group];CUR=id;
+  svg.querySelectorAll('.isl.on').forEach(function(x){x.classList.remove('on')});
+  var el=svg.querySelector('.isl[data-id="'+id+'"]');if(el)el.classList.add('on');
+  panel.className='g-'+g.hue+' show';panel.setAttribute('aria-hidden','false');
+  if(mq.matches)scrim.classList.add('show');
+  $('#p-grp').innerHTML='<i></i>'+esc(g.name)+' · '+esc(g.en);
+  $('#p-ico').textContent=i.icon;$('#p-name').textContent=i.name;$('#p-en').textContent=i.en;
+  var tags=[];
+  if(i.current)tags.push('<span class="tag cur">本學期</span>');
+  if(i.group==='course'&&!i.current)tags.push('<span class="tag">封存 · 仍可瀏覽</span>');
+  if(i.lock)tags.push('<span class="tag">🔒 需密碼</span>');
+  if(i.pages&&i.pages.length)tags.push('<span class="tag">'+i.pages.length+' 個頁面</span>');
+  tags.push('<span class="tag">'+esc(g['for'])+'</span>');
+  $('#p-tags').innerHTML=tags.join('');
+  $('#p-desc').textContent=i.desc;
+  var go=$('#p-go');go.href=i.url;
+  go.firstChild.nodeValue=(i.id==='brief'?'開啟完整早報 ':i.id==='games'?'開始遊玩 ':'前往 ');
+  renderPanelBody(i);
+  try{history.replaceState(null,'','#isle-'+id)}catch(e){}
+}
+function closePanel(){
+  panel.classList.remove('show');panel.setAttribute('aria-hidden','true');scrim.classList.remove('show');CUR=null;
+  svg.querySelectorAll('.isl.on').forEach(function(x){x.classList.remove('on')});
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+}
+$('#p-x').addEventListener('click',closePanel);scrim.addEventListener('click',closePanel);
+function pageLinks(list){
+  return list.map(function(p){
+    return '<a class="plink" href="'+esc(p.u)+'" target="_blank" rel="noopener"><span class="kind">'+kindOf(p)+'</span><span class="t">'+esc(p.t)+'</span><span class="ar">↗</span></a>';
+  }).join('');
+}
+function renderPanelBody(i){
+  var b=$('#p-body'),h='';
+  if(i.id==='brief'){
+    h='<h3>今日指數 · '+(BRIEF?esc(BRIEF.date||''):'')+'</h3>';
+    if(BRIEF&&BRIEF.metrics.length){h+=BRIEF.metrics.map(function(x){return '<div class="metric"><span>'+esc(x.label)+'</span><span><span>'+esc(x.value)+'</span> <span class="'+x.dir+'">'+esc(x.pct)+'</span></span></div>'}).join('')}
+    else h+='<div class="empty">'+(BRIEF?'今天的早報沒有指數資料。':'早報載入中，或今天尚未更新。')+'</div>';
+    if(BRIEF&&BRIEF.summary)h+='<h3 style="margin-top:16px">摘要</h3><p style="font-size:14px;margin:0">'+esc(BRIEF.summary.slice(0,260))+(BRIEF.summary.length>260?'…':'')+'</p>';
+  }else if(i.id==='intern'){
+    h='<h3>招募中 · 依截止日排序</h3>'+jobsHTML(99);
+  }else if(i.pages&&i.pages.length){
+    h='<h3>島上的頁面</h3>';
+    if(i.pages.length>8)h+='<input class="p-filter" id="p-filter" placeholder="篩選這座島的頁面…">';
+    h+='<div id="p-list">'+pageLinks(i.pages)+'</div>';
+  }else{
+    h='<div class="empty">這座島只有一個入口，點上方按鈕就能進去。</div>';
+  }
+  b.innerHTML=h;b.scrollTop=0;
+  var f=$('#p-filter');
+  if(f)f.addEventListener('input',function(){
+    var q=f.value.trim().toLowerCase();
+    $('#p-list').innerHTML=pageLinks(i.pages.filter(function(p){return !q||(p.t+' '+kindOf(p)).toLowerCase().indexOf(q)>-1}))||'<div class="empty">找不到符合的頁面</div>';
+  });
+}
+
+/* ---------- now + atlas ---------- */
+function renderNow(){
+  $('#sem').textContent=DATA.semester||'本學期';
+  var cur=DATA.islands.filter(function(i){return i.current&&i.id!=='intern'});
+  var h=cur.map(function(i){
+    var g=GROUPS[i.group];
+    return '<div class="card g-'+g.hue+'"><div class="ch"><span class="ci">'+i.icon+'</span><div><h3>'+esc(i.name)+'</h3><div class="ce">'+esc(i.en)+'</div></div></div>'+
+      '<p>'+esc(i.desc)+'</p><div class="row"><a class="btn pri" href="'+esc(i.url)+'" target="_blank" rel="noopener">進入課程 ↗</a><button class="btn" type="button" data-show="'+i.id+'">在地圖上看</button>'+
+      (i.pages.length?'<span class="meta">'+i.pages.length+' 頁</span>':'')+'</div></div>';
+  }).join('');
+  var it=ISL.intern;
+  if(it){
+    h+='<div class="card g-course" id="jobs-card"><div class="ch"><span class="ci">'+it.icon+'</span><div><h3>近期截止</h3><div class="ce">企業實習 · INTERNSHIPS</div></div></div>'+
+       '<div id="jobs-mini">'+jobsHTML(3)+'</div><div class="row"><a class="btn pri" href="'+esc(it.url)+'" target="_blank" rel="noopener">所有實習 ↗</a></div></div>';
+  }
+  $('#now-grid').innerHTML=h;
+}
+function jobsHTML(n){
+  if(JOBS===null)return '<div class="empty">正在讀取實習資訊…</div>';
+  if(JOBS===false)return '<div class="empty">暫時讀不到實習資訊，請直接到實習頁查看。</div>';
+  var open=JOBS.filter(function(j){return j.days===null||j.days>=0});
+  if(!open.length)return '<div class="empty">目前沒有招募中的實習。</div>';
+  return open.slice(0,n).map(function(j){
+    var d=j.days===null?'截止日未定':(j.deadline.slice(5).replace('-','/')+' 截止 · '+(j.days===0?'今天':'剩 '+j.days+' 天'));
+    return '<div class="job"><b>'+esc(j.company)+'</b>｜'+esc(j.title)+'<div class="d'+(j.days!==null&&j.days<=7?' hot':'')+'">'+d+'</div></div>';
+  }).join('')+(open.length>n?'<div class="empty">還有 '+(open.length-n)+' 則…</div>':'');
+}
+function renderAtlas(){
+  $('#atlas-grid').innerHTML=DATA.groups.map(function(g){
+    var is=DATA.islands.filter(function(i){return i.group===g.id});
+    return '<div class="ag g-'+g.hue+'"><div class="ag-h"><i></i><b>'+esc(g.name)+'</b><small>'+esc(g['for'])+'</small></div>'+
+      is.map(function(i){
+        var tg=i.current?'<span class="tag cur tg">本學期</span>':(i.group==='course'?'<span class="tag tg">封存</span>':(i.lock?'<span class="tag tg">🔒</span>':''));
+        return '<a class="arow" href="'+esc(i.url)+'" target="_blank" rel="noopener"><span>'+i.icon+'</span><span>'+esc(i.name)+'</span>'+tg+'</a>';
+      }).join('')+'</div>';
+  }).join('');
+}
+document.addEventListener('click',function(e){
+  var s=e.target.closest('[data-show]');if(!s)return;
+  $('#map').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+  setTimeout(function(){openPanel(s.getAttribute('data-show'))},reduce?0:350);
+});
+
+/* ---------- morning brief ticker ---------- */
+function loadBrief(){
+  fetch('report/morning-brief.html',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(html){
+    var doc=new DOMParser().parseFromString(html,'text/html');
+    var tt=(doc.querySelector('title')||{}).textContent||'',dm=tt.match(/\d{4}-\d{2}-\d{2}/);
+    var ms=[];
+    doc.querySelectorAll('.metric-card').forEach(function(c){
+      var l=c.querySelector('.metric-label'),v=c.querySelector('.metric-value'),ch=c.querySelector('.metric-change');
+      if(!l||!v)return;
+      var ct=ch?ch.textContent:'',pm=ct.match(/[+\-−]?\d+(?:\.\d+)?%/),pct=pm?pm[0].replace('−','-'):'';
+      var dir=/^\s*[+]/.test(pct)?'up':(/^\s*-/.test(pct)?'down':'');
+      if(!pct){var a=ct.trim().match(/^[+\-−]/);if(a){dir=a[0]==='+'?'up':'down'}}
+      ms.push({label:l.textContent.replace(/⭐/g,'').trim(),value:v.textContent.trim(),pct:pct,dir:dir});
+    });
+    var sm=doc.querySelector('.summary-text');
+    BRIEF={date:dm?dm[0]:'',metrics:ms,summary:sm?sm.textContent.replace(/\s+/g,' ').trim():''};
+    if(BRIEF.date)$('#t-tag').textContent=BRIEF.date.slice(5).replace('-','/')+' 早報';
+    var items=ms.map(function(x){return '<a class="t-item" href="report/morning-brief.html" target="_blank" rel="noopener"><b>'+esc(x.label)+'</b>'+esc(x.value)+(x.pct?' <span class="'+x.dir+'">'+(x.dir==='up'?'▲':x.dir==='down'?'▼':'')+esc(x.pct.replace(/^[+-]/,''))+'</span>':'')+'</a>'}).join('');
+    if(!items)items='<span class="t-item">今日早報已更新，點左側「早報」查看。</span>';
+    var tr=$('#t-track');tr.innerHTML=items+(reduce?'':items);
+    tr.style.setProperty('--dur',Math.max(30,ms.length*6)+'s');
+    if(CUR==='brief')renderPanelBody(ISL.brief);
+  }).catch(function(){
+    BRIEF=null;$('#t-track').innerHTML='<span class="t-item" style="color:var(--muted)">每個交易日 08:10 更新，今天的早報還沒出來。</span>';
+    $('#t-track').style.animation='none';
+  });
+}
+
+/* ---------- internship deadlines ---------- */
+function loadJobs(){
+  fetch(BASE+'internship/',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+    var today=Date.parse(todayTPE()),out=[];
+    t.split(/\{\s*id:\s*"/).slice(1).forEach(function(c){
+      var co=c.match(/company:\s*"([^"]*)"/),ti=c.match(/title:\s*"([^"]*)"/),dl=c.match(/deadline:\s*(?:"(\d{4}-\d{2}-\d{2})"|null)/);
+      if(!co||!ti)return;
+      var d=dl&&dl[1]?dl[1]:null;
+      out.push({company:co[1],title:ti[1],deadline:d,days:d?Math.round((Date.parse(d)-today)/864e5):null});
+    });
+    out.sort(function(a,b){return(a.days===null?1e6:a.days)-(b.days===null?1e6:b.days)});
+    JOBS=out;
+  }).catch(function(){JOBS=false}).then(function(){
+    var mini=$('#jobs-mini');if(mini)mini.innerHTML=jobsHTML(3);
+    if(CUR==='intern')renderPanelBody(ISL.intern);
+  });
+}
+
+/* ---------- search ---------- */
+var S=$('#search'),SI=$('#s-input'),SR=$('#s-res'),IDX=[],sel=0,shown=[];
+function buildIndex(){
+  DATA.islands.forEach(function(i){
+    IDX.push({type:'isle',id:i.id,t:i.name,sub:i.en+' · '+GROUPS[i.group].name,icon:i.icon,hue:GROUPS[i.group].hue,hay:(i.name+' '+i.en+' '+i.desc).toLowerCase()});
+    (i.pages||[]).forEach(function(p){
+      var k=kindOf(p);
+      IDX.push({type:'page',u:p.u,t:p.t,sub:i.name+' · '+k,icon:i.icon,hue:GROUPS[i.group].hue,kind:k,hay:(p.t+' '+i.name+' '+i.en+' '+k).toLowerCase()});
+    });
+  });
+}
+function hl(t,q){
+  if(!q)return esc(t);var i=t.toLowerCase().indexOf(q[0]);
+  if(i<0)return esc(t);return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q[0].length))+'</mark>'+esc(t.slice(i+q[0].length));
+}
+function doSearch(){
+  var raw=SI.value.trim().toLowerCase(),q=raw?raw.split(/\s+/):[];
+  if(!q.length){shown=IDX.filter(function(x){return x.type==='isle'})}
+  else{
+    shown=IDX.filter(function(x){return q.every(function(w){return x.hay.indexOf(w)>-1})}).map(function(x){
+      var tl=x.t.toLowerCase(),s=(x.type==='isle'?3:0)+(tl.indexOf(q[0])===0?4:tl.indexOf(q[0])>-1?2:0);return{x:x,s:s};
+    }).sort(function(a,b){return b.s-a.s}).slice(0,40).map(function(a){return a.x});
+  }
+  sel=0;
+  SR.innerHTML=shown.length?shown.map(function(x,k){
+    return '<div class="sr g-'+x.hue+(k===0?' sel':'')+'" data-k="'+k+'"><span class="si">'+x.icon+'</span><span class="st"><div>'+hl(x.t,q)+'</div><small>'+esc(x.sub)+'</small></span><span class="kind">'+(x.type==='isle'?'島嶼':'↗')+'</span></div>';
+  }).join(''):'<div class="empty" style="padding:18px">找不到「'+esc(raw)+'」。試試章名或關鍵字，例如：抽樣、年金、回測。</div>';
+}
+function choose(k){
+  var x=shown[k];if(!x)return;closeSearch();
+  if(x.type==='isle')openPanel(x.id);else window.open(x.u,'_blank','noopener');
+}
+function openSearch(){S.classList.add('show');S.setAttribute('aria-hidden','false');SI.value='';doSearch();setTimeout(function(){SI.focus()},30)}
+function closeSearch(){S.classList.remove('show');S.setAttribute('aria-hidden','true');SI.blur()}
+function moveSel(d){
+  if(!shown.length)return;var n=SR.querySelectorAll('.sr');n[sel]&&n[sel].classList.remove('sel');
+  sel=(sel+d+shown.length)%shown.length;n[sel].classList.add('sel');n[sel].scrollIntoView({block:'nearest'});
+}
+SI.addEventListener('input',doSearch);
+SI.addEventListener('keydown',function(e){
+  if(e.key==='ArrowDown'){e.preventDefault();moveSel(1)}
+  else if(e.key==='ArrowUp'){e.preventDefault();moveSel(-1)}
+  else if(e.key==='Enter'){e.preventDefault();choose(sel)}
+});
+SR.addEventListener('click',function(e){var r=e.target.closest('.sr');if(r)choose(+r.getAttribute('data-k'))});
+S.addEventListener('click',function(e){if(e.target===S)closeSearch()});
+$('#btn-search').addEventListener('click',openSearch);
+document.addEventListener('keydown',function(e){
+  if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K')){e.preventDefault();S.classList.contains('show')?closeSearch():openSearch();return}
+  if(e.key==='Escape'){if(S.classList.contains('show'))closeSearch();else if(panel.classList.contains('show'))closePanel();return}
+  if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();openSearch()}
+});
+
+/* ---------- boot ---------- */
+fetch('sites.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
+  DATA=d;d.groups.forEach(function(g){GROUPS[g.id]=g});d.islands.forEach(function(i){i.pages=i.pages||[];ISL[i.id]=i});
+  renderMap();renderLegend();renderNow();renderAtlas();buildIndex();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitLabels);
+  var h=location.hash.match(/^#isle-(.+)$/);if(h&&ISL[h[1]])openPanel(h[1]);
+  var last=mq.matches;
+  window.addEventListener('resize',function(){if(mq.matches!==last){last=mq.matches;renderMap();applyFocus()}});
+}).catch(function(){
+  $('#map').insertAdjacentHTML('beforeend','<div style="position:absolute;inset:auto 18px 18px 18px" class="cartouche">地圖資料（sites.json）載入失敗，請重新整理頁面。</div>');
+});
+loadBrief();loadJobs();
+})();
+</script>
+</body>
+</html>
