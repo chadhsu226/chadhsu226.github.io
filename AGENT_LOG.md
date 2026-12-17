@@ -10,6 +10,12 @@
 
 ---
 
+## 2026-12-17 — Claude — 新增終端機風預覽版 index_v3.html；sites.json 移除行為財務學
+- 做了什麼：新增 index_v3.html（金融終端機風：狀態列含台北時鐘與台股盤中/收盤、早報跑馬燈、指令列可輸入代碼或關鍵字、課程監看表含頁面類型組成、DETAIL 面板、MKT 指數表、下學期實習截止 D-day、其他站台目錄）。與 index_v2.html 共用 sites.json；sites.json 為每座島加上 code 欄位，並移除行為財務學
+- 為什麼：Sean 想比較群島風與終端機風兩種主頁方案；行為財務學不再放在新主頁
+- 動到的檔案：index_v3.html（新增）、sites.json、AGENT_LOG.md；index.html 未動
+- Commit：（見本次 commit）
+
 ## 2026-12-17 — Claude — 主頁預覽版：海面改藍色、企業實習改為下學期
 - 做了什麼：index_v2.html 海面/淺灘配色改為藍色系（深淺色皆是）；sites.json 企業實習 current→false、新增 next:true，前端支援「下學期」標籤（地圖、面板、目錄），本學期區塊的實習卡改名「實習申請截止」
 - 為什麼：Sean 指出企業實習是下學期課程，並希望海面是藍色

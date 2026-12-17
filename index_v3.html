@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHAD TERMINAL | 許智翔</title>
+<meta name="description" content="許智翔（銘傳大學財務金融學系）的課程講義、教學工具、AI 金融實驗與遊戲入口。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#04070a; --panel:#0a1016; --panel2:#0e161e; --line:#1b2833; --line2:#253744;
+  --ink:#d6e0e6; --dim:#71838e; --amber:#ffb000; --amber-d:#3a2a00; --cyan:#5cc8ff; --up:#2fd27a; --down:#ff5f56; --violet:#b69cff;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace; --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:14px/1.55 var(--mono);-webkit-font-smoothing:antialiased;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+.zh{font-family:var(--sans)}
+.amber{color:var(--amber)} .cyan{color:var(--cyan)} .dim{color:var(--dim)} .up{color:var(--up)} .down{color:var(--down)}
+.shell{max-width:1440px;margin:0 auto;padding:0 12px 60px}
+
+/* status bar */
+.status{display:flex;align-items:center;gap:18px;height:34px;padding:0 12px;background:var(--amber);color:#000;font-weight:600;font-size:12.5px;letter-spacing:.04em;white-space:nowrap;overflow:hidden}
+.status .brand{font-weight:600;letter-spacing:.14em}
+.status .sep{opacity:.45}
+.status .sp{flex:1}
+.status a:hover{text-decoration:underline}
+.mk{display:inline-flex;align-items:center;gap:6px}
+.mk i{width:8px;height:8px;border-radius:50%;background:#000;opacity:.35}
+.mk.open i{background:#0a7a3c;opacity:1;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+
+/* tape */
+.tape{display:flex;align-items:center;border-bottom:1px solid var(--line);background:#06090d;height:30px;overflow:hidden}
+.tape .lab{flex:none;padding:0 12px;height:100%;display:flex;align-items:center;background:var(--amber-d);color:var(--amber);font-size:12px;font-weight:600;letter-spacing:.08em;border-right:1px solid var(--line)}
+.tape .lab:hover{background:var(--amber);color:#000}
+.tv{flex:1;min-width:0;overflow:hidden}
+.tt{display:inline-flex;gap:30px;white-space:nowrap;padding-left:14px;font-size:12.5px;animation:tick var(--dur,60s) linear infinite}
+.tape:hover .tt{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.tt .n{color:var(--dim);margin-right:7px;font-family:var(--sans)}
+
+/* command line */
+.cmd{position:relative;margin:12px 0 10px}
+.cmdbox{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line2);padding:10px 14px;height:48px}
+.cmdbox:focus-within{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset}
+.cmdbox .pr{color:var(--amber);font-weight:600}
+.cmdbox input{flex:1;min-width:0;background:transparent;border:0;outline:0;font-size:16px;color:var(--ink);text-transform:none}
+.cmdbox input::placeholder{color:var(--dim)}
+.cmdbox .go{background:var(--amber);color:#000;font-weight:600;font-size:12px;padding:3px 10px;letter-spacing:.08em;cursor:pointer;border:0}
+.cmdbox kbd{font-size:11px;color:var(--dim);border:1px solid var(--line2);padding:0 5px}
+.drop{position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--panel2);border:1px solid var(--amber);border-top:0;max-height:56vh;overflow:auto;display:none}
+.drop.show{display:block}
+.dr{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;padding:7px 14px;cursor:pointer;border-bottom:1px solid var(--line)}
+.dr.sel{background:var(--amber-d)}
+.dr .c{color:var(--amber);font-weight:600}
+.dr .t{font-family:var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr .t small{color:var(--dim);margin-left:8px}
+.dr .k{color:var(--dim);font-size:11.5px}
+.dr mark{background:none;color:var(--cyan)}
+
+/* grid */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:10px;align-items:start}
+.col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pn{background:var(--panel);border:1px solid var(--line)}
+.ph{display:flex;align-items:center;gap:10px;height:30px;padding:0 10px;border-bottom:1px solid var(--line);background:linear-gradient(#0f1820,#0b1218);font-size:12px;letter-spacing:.06em}
+.ph b{color:var(--amber);font-weight:600}
+.ph .zh{letter-spacing:.02em;color:var(--ink)}
+.ph .sp{flex:1}
+.ph .n{color:var(--dim)}
+.pb{padding:8px 10px}
+
+/* monitor table */
+table{width:100%;border-collapse:collapse}
+th{font-weight:500;color:var(--dim);font-size:11px;letter-spacing:.08em;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line2);white-space:nowrap}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.row{cursor:pointer}
+tr.row:hover td{background:#0f1922}
+tr.row.on td{background:var(--amber-d)}
+tr.row.on td:first-child{box-shadow:inset 3px 0 0 var(--amber)}
+td.code{color:var(--amber);font-weight:600;white-space:nowrap}
+td.nm{font-family:var(--sans)}
+td.nm small{display:block;color:var(--dim);font-family:var(--mono);font-size:11px;line-height:1.2}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st{font-size:11px;font-weight:600;letter-spacing:.06em;padding:1px 7px;border:1px solid currentColor;white-space:nowrap}
+.st.live{color:var(--up)} .st.next{color:var(--cyan)} .st.arch{color:var(--dim)} .st.lock{color:var(--violet)} .st.beta{color:var(--amber)}
+.mix{display:flex;gap:2px;height:8px;width:120px;background:#111c24}
+.mix span{display:block;height:100%}
+.legendmix{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--dim);padding:8px 8px 2px}
+.legendmix i{display:inline-block;width:9px;height:9px;margin-right:5px;vertical-align:-1px}
+
+/* detail */
+.dh{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;padding:6px 4px 12px;border-bottom:1px dashed var(--line2)}
+.dh .big{font-size:30px;font-weight:600;color:var(--amber);letter-spacing:.04em;line-height:1}
+.dh .ti{font:700 20px var(--sans);margin-top:4px}
+.dh .en{color:var(--dim);font-size:12px}
+.dh .ds{flex-basis:100%;font-family:var(--sans);color:var(--ink);margin:2px 0 0;font-size:14px}
+.dh .acts{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--amber);color:var(--amber);padding:5px 12px;font-size:12.5px;font-weight:600;letter-spacing:.06em;background:transparent;cursor:pointer}
+.btn:hover,.btn.pri{background:var(--amber);color:#000}
+.btn.pri:hover{background:#ffc94d}
+.filt{width:100%;background:#071017;border:1px solid var(--line2);padding:6px 10px;outline:0;margin:10px 0 6px;font-size:13px}
+.filt:focus{border-color:var(--amber)}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));column-gap:18px}
+.pl{display:grid;grid-template-columns:28px 58px 1fr 14px;gap:8px;align-items:center;padding:6px 4px;border-bottom:1px solid var(--line);font-size:13px}
+.pl:hover{background:#0f1922}
+.pl .i{color:var(--dim);text-align:right}
+.pl .k{font-size:11px;font-weight:600;letter-spacing:.04em}
+.pl .t{font-family:var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl .a{color:var(--dim)}
+.pl:hover .a,.pl:hover .t{color:var(--cyan)}
+.empty{color:var(--dim);padding:10px 4px;font-family:var(--sans);font-size:13px}
+
+/* right side */
+.qt td{padding:5px 8px;font-size:13px}
+.qt td:first-child{font-family:var(--sans);color:var(--ink)}
+.dl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 4px;border-bottom:1px solid var(--line)}
+.dl .co{font-family:var(--sans);font-weight:500}
+.dl .ti{grid-column:1/-1;font-family:var(--sans);color:var(--dim);font-size:12.5px}
+.dl .dd{font-weight:600;font-variant-numeric:tabular-nums}
+.dl .dd.hot{color:var(--down)} .dl .dd.ok{color:var(--up)} .dl .dd.na{color:var(--dim)}
+.dir .gh{font-size:11px;letter-spacing:.12em;color:var(--dim);padding:10px 4px 4px;display:flex;gap:8px}
+.dir .gh b{color:var(--ink);font-family:var(--sans);font-weight:500;letter-spacing:.04em}
+.dir a{display:grid;grid-template-columns:58px 1fr auto;gap:8px;align-items:center;padding:5px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.dir a:hover{background:#0f1922}
+.dir a.on{background:var(--amber-d)}
+.dir a .c{color:var(--amber);font-weight:600}
+.dir a .t{font-family:var(--sans)}
+
+/* footer keys */
+.keys{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:4px;align-items:center;padding:5px 12px;background:#06090d;border-top:1px solid var(--line);font-size:11.5px;overflow-x:auto;white-space:nowrap}
+.keys button{border:0;background:#121c25;color:var(--ink);padding:3px 10px;cursor:pointer;font-size:11.5px}
+.keys button b{color:var(--amber);margin-right:6px}
+.keys button:hover{background:var(--amber);color:#000}.keys button:hover b{color:#000}
+.keys .sp{flex:1;min-width:20px}
+.keys .cp{color:var(--dim)}
+.cur{display:inline-block;width:9px;height:17px;background:var(--amber);vertical-align:-3px;animation:blink 1s steps(2) infinite}
+
+@media (max-width:980px){
+  .grid{grid-template-columns:1fr}
+  .status .hide-s{display:none}
+  .mix,.th-mix,.td-mix{display:none}
+  .plist{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .status{gap:10px;font-size:11.5px}
+  .th-en{display:none}
+  td.nm small{display:none}
+  .keys .cp{display:none}
+  .dh .acts{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.tv{overflow-x:auto}}
+</style>
+</head>
+<body>
+<div class="status">
+  <span class="brand">CHAD&nbsp;TERMINAL</span><span class="sep">|</span>
+  <span class="zh hide-s">許智翔 · 銘傳財金</span><span class="sep hide-s">|</span>
+  <span class="hide-s" id="sem">—</span>
+  <span class="sp"></span>
+  <span class="mk" id="mk"><i></i><span id="mk-t">TWSE —</span></span><span class="sep">|</span>
+  <span id="clock">--:--:--</span><span class="hide-s">&nbsp;TPE</span><span class="sep hide-s">|</span>
+  <a class="hide-s" href="index_v2.html">群島版 ↗</a>
+</div>
+<div class="tape">
+  <a class="lab" href="report/morning-brief.html" target="_blank" rel="noopener" id="tape-lab">BRIEF</a>
+  <div class="tv"><div class="tt" id="tt"><span class="dim">LOADING MORNING BRIEF…</span></div></div>
+</div>
+
+<div class="shell">
+  <div class="cmd">
+    <div class="cmdbox">
+      <span class="pr">&gt;</span>
+      <input id="cmd" autocomplete="off" spellcheck="false" placeholder="輸入代碼或關鍵字，例如 FINM、STAT1、迴歸、pandas、年金">
+      <kbd>Ctrl K</kbd>
+      <button class="go" id="go" type="button">GO</button>
+    </div>
+    <div class="drop" id="drop"></div>
+  </div>
+
+  <div class="grid">
+    <div class="col">
+      <section class="pn">
+        <div class="ph"><b>1) COURSE MONITOR</b><span class="zh">課程監看</span><span class="sp"></span><span class="n" id="mon-n"></span></div>
+        <div class="pb" style="padding:2px 4px 6px">
+          <table>
+            <thead><tr><th>CODE</th><th>課程</th><th>STATUS</th><th class="num" style="text-align:right">PAGES</th><th class="th-mix">MIX</th></tr></thead>
+            <tbody id="mon"></tbody>
+          </table>
+          <div class="legendmix" id="mixlg"></div>
+        </div>
+      </section>
+      <section class="pn" id="detail">
+        <div class="ph"><b>2) DETAIL</b><span class="zh" id="d-h">站台內容</span><span class="sp"></span><span class="n" id="d-n"></span></div>
+        <div class="pb" id="d-body"><div class="empty">從上方表格或右側目錄選一個代碼。</div></div>
+      </section>
+    </div>
+    <div class="col">
+      <section class="pn">
+        <div class="ph"><b>3) MKT</b><span class="zh">今日早報指數</span><span class="sp"></span><span class="n" id="mkt-d"></span></div>
+        <div class="pb" style="padding:2px 2px 4px"><table class="qt"><tbody id="mkt"><tr><td class="dim" colspan="3">LOADING…</td></tr></tbody></table></div>
+      </section>
+      <section class="pn">
+        <div class="ph"><b>4) DEADLINES</b><span class="zh">下學期實習申請</span><span class="sp"></span><a class="n cyan" href="https://chadhsu226.github.io/internship/" target="_blank" rel="noopener">INTRN ↗</a></div>
+        <div class="pb" id="jobs"><div class="empty">LOADING…</div></div>
+      </section>
+      <section class="pn">
+        <div class="ph"><b>5) DIRECTORY</b><span class="zh">其他站台</span></div>
+        <div class="pb dir" id="dir"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="keys" id="keys">
+  <button type="button" data-cmd="FINM"><b>FINM</b>財務數學</button>
+  <button type="button" data-cmd="STAT1"><b>STAT1</b>統計一</button>
+  <button type="button" data-cmd="PYFN"><b>PYFN</b>Python</button>
+  <button type="button" data-cmd="BRIEF"><b>BRIEF</b>早報</button>
+  <button type="button" data-cmd="GAME"><b>GAME</b>遊戲</button>
+  <span class="sp"></span>
+  <span class="cp">&gt; 輸入代碼 + Enter 開啟 · / 聚焦指令列 · Esc 清除 <span class="cur"></span></span>
+</div>
+
+<script>
+(function(){
+'use strict';
+var BASE='https://chadhsu226.github.io/';
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var DATA=null,GROUPS={},ISL={},BYCODE={},BRIEF=null,JOBS=null,CUR=null;
+var KINDS=[['講義','#5cc8ff'],['投影片','#ffb000'],['互動','#2fd27a'],['題庫','#b69cff'],['查表','#71838e'],['工具','#ff9f6b'],['遊戲','#ff5f56'],['影片','#e4e4e4']];
+var KC={};KINDS.forEach(function(k){KC[k[0]]=k[1]});
+
+function kindOf(p){
+  var u=p.u.toLowerCase(),t=p.t;
+  if(/quiz/.test(u)||/題庫|測驗/.test(t))return'題庫';
+  if(/_slides/.test(u))return'投影片';
+  if(/_interactive/.test(u)||/儀表板|互動/.test(t))return'互動';
+  if(/tables/.test(u))return'查表';
+  if(/games\//.test(u))return'遊戲';
+  if(/teacher_tool/.test(u))return'工具';
+  return'講義';
+}
+function tpeNow(){return new Date(Date.now()+8*3600e3)}
+function todayTPE(){return tpeNow().toISOString().slice(0,10)}
+function status(i){
+  if(i.current)return['live','LIVE'];
+  if(i.next)return['next','NEXT SEM'];
+  if(i.lock)return['lock','LOCKED'];
+  if(/BETA/.test(i.en))return['beta','BETA'];
+  if(i.group==='course')return['arch','ARCHIVE'];
+  return['','ONLINE'];
+}
+
+/* clock + market state */
+function tick(){
+  var d=tpeNow(),hh=d.getUTCHours(),mm=d.getUTCMinutes(),wd=d.getUTCDay(),t=hh*60+mm;
+  $('#clock').textContent=d.toISOString().slice(11,19);
+  var open=wd>0&&wd<6&&t>=540&&t<810,pre=wd>0&&wd<6&&t>=510&&t<540;
+  $('#mk').className='mk'+(open?' open':'');
+  $('#mk-t').textContent='TWSE '+(open?'盤中':pre?'試撮':'收盤');
+}
+tick();setInterval(tick,1000);
+
+/* monitor */
+function mixBar(pages){
+  if(!pages.length)return '<span class="dim">—</span>';
+  var c={};pages.forEach(function(p){var k=kindOf(p);c[k]=(c[k]||0)+1});
+  return '<div class="mix" title="'+esc(Object.keys(c).map(function(k){return k+' '+c[k]}).join(' · '))+'">'+
+    KINDS.filter(function(k){return c[k[0]]}).map(function(k){return '<span style="flex:'+c[k[0]]+';background:'+k[1]+'"></span>'}).join('')+'</div>';
+}
+function renderMonitor(){
+  var cs=DATA.islands.filter(function(i){return i.group==='course'});
+  var ord=function(i){return i.current?0:i.next?1:2};
+  cs.sort(function(a,b){return ord(a)-ord(b)});
+  $('#mon').innerHTML=cs.map(function(i){
+    var s=status(i);
+    return '<tr class="row" data-id="'+i.id+'"><td class="code">'+i.code+'</td><td class="nm">'+esc(i.name)+'<small class="th-en">'+esc(i.en)+'</small></td>'+
+      '<td><span class="st '+s[0]+'">'+s[1]+'</span></td><td class="num">'+(i.pages.length||'—')+'</td><td class="td-mix">'+mixBar(i.pages)+'</td></tr>';
+  }).join('');
+  $('#mon-n').textContent=cs.filter(function(i){return i.current}).length+' LIVE / '+cs.length;
+  $('#mixlg').innerHTML=KINDS.slice(0,5).map(function(k){return '<span><i style="background:'+k[1]+'"></i>'+k[0]+'</span>'}).join('');
+  $('#mon').addEventListener('click',function(e){var r=e.target.closest('tr.row');if(r)select(r.getAttribute('data-id'),true)});
+}
+function renderDir(){
+  var h='';
+  DATA.groups.forEach(function(g){
+    if(g.id==='course')return;
+    var is=DATA.islands.filter(function(i){return i.group===g.id});if(!is.length)return;
+    h+='<div class="gh"><span>'+esc(g.en)+'</span><b>'+esc(g.name)+'</b></div>'+is.map(function(i){
+      var s=status(i);
+      return '<a data-id="'+i.id+'"><span class="c">'+i.code+'</span><span class="t">'+esc(i.name)+'</span><span class="st '+s[0]+'">'+s[1]+'</span></a>';
+    }).join('');
+  });
+  $('#dir').innerHTML=h;
+  $('#dir').addEventListener('click',function(e){var a=e.target.closest('a[data-id]');if(a)select(a.getAttribute('data-id'),true)});
+}
+
+/* detail */
+function select(id,scroll){
+  var i=ISL[id];if(!i)return;CUR=id;
+  document.querySelectorAll('tr.row,.dir a').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-id')===id)});
+  var s=status(i),g=GROUPS[i.group];
+  $('#d-h').textContent=i.name;$('#d-n').textContent=g.en;
+  var h='<div class="dh"><div><div class="big">'+i.code+'</div></div><div><div class="ti">'+esc(i.name)+'</div><div class="en">'+esc(i.en)+' · '+esc(g.name)+' · <span class="st '+s[0]+'">'+s[1]+'</span></div></div>'+
+    '<div class="acts"><a class="btn pri" href="'+esc(i.url)+'" target="_blank" rel="noopener">OPEN ↗</a></div><p class="ds">'+esc(i.desc)+'</p></div>';
+  if(i.id==='brief'){
+    h+=BRIEF&&BRIEF.summary?'<p class="zh" style="margin:12px 4px 4px;font-size:14px">'+esc(BRIEF.summary.slice(0,320))+(BRIEF.summary.length>320?'…':'')+'</p>':'<div class="empty">早報摘要載入中，或今天尚未更新。指數請看右側 MKT 面板。</div>';
+  }else if(i.id==='intern'){
+    h+='<div style="margin-top:6px">'+jobsHTML(99)+'</div>';
+  }else if(i.pages.length){
+    h+=(i.pages.length>8?'<input class="filt" id="filt" placeholder="FILTER · 篩選這個站台的頁面…">':'<div style="height:8px"></div>')+'<div class="plist" id="plist">'+pl(i.pages)+'</div>';
+  }else{
+    h+='<div class="empty">這個站台只有一個入口，按 OPEN 進入。</div>';
+  }
+  $('#d-body').innerHTML=h;
+  var f=$('#filt');
+  if(f)f.addEventListener('input',function(){
+    var q=f.value.trim().toLowerCase();
+    $('#plist').innerHTML=pl(i.pages.filter(function(p){return !q||(p.t+' '+kindOf(p)).toLowerCase().indexOf(q)>-1}))||'<div class="empty">NO MATCH</div>';
+  });
+  try{history.replaceState(null,'','#'+i.code)}catch(e){}
+  if(scroll&&window.innerWidth<980)$('#detail').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+}
+function pl(list){
+  return list.map(function(p,n){
+    var k=kindOf(p);
+    return '<a class="pl" href="'+esc(p.u)+'" target="_blank" rel="noopener"><span class="i">'+String(n+1).padStart(2,'0')+'</span><span class="k" style="color:'+KC[k]+'">'+k+'</span><span class="t">'+esc(p.t)+'</span><span class="a">↗</span></a>';
+  }).join('');
+}
+
+/* brief */
+function loadBrief(){
+  fetch('report/morning-brief.html',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(html){
+    var doc=new DOMParser().parseFromString(html,'text/html');
+    var tt=(doc.querySelector('title')||{}).textContent||'',dm=tt.match(/\d{4}-\d{2}-\d{2}/),ms=[];
+    doc.querySelectorAll('.metric-card').forEach(function(c){
+      var l=c.querySelector('.metric-label'),v=c.querySelector('.metric-value'),ch=c.querySelector('.metric-change');
+      if(!l||!v)return;
+      var ct=ch?ch.textContent:'',pm=ct.match(/[+\-−]?\d+(?:\.\d+)?%/),pct=pm?pm[0].replace('−','-'):'';
+      var dir=/^\+/.test(pct)?'up':(/^-/.test(pct)?'down':'');
+      ms.push({label:l.textContent.replace(/⭐/g,'').trim(),value:v.textContent.trim(),pct:pct,dir:dir});
+    });
+    var sm=doc.querySelector('.summary-text');
+    BRIEF={date:dm?dm[0]:'',metrics:ms,summary:sm?sm.textContent.replace(/\s+/g,' ').trim():''};
+    if(BRIEF.date){$('#tape-lab').textContent='BRIEF '+BRIEF.date.slice(5).replace('-','/');$('#mkt-d').textContent=BRIEF.date}
+    var arrow=function(x){return x.dir==='up'?'▲':x.dir==='down'?'▼':''};
+    var items=ms.map(function(x){return '<span><span class="n">'+esc(x.label)+'</span>'+esc(x.value)+(x.pct?' <span class="'+x.dir+'">'+arrow(x)+esc(x.pct.replace(/^[+-]/,''))+'</span>':'')+'</span>'}).join('');
+    $('#tt').innerHTML=(items||'<span>BRIEF UPDATED</span>')+(reduce?'':items);
+    $('#tt').style.setProperty('--dur',Math.max(30,ms.length*6)+'s');
+    $('#mkt').innerHTML=ms.length?ms.map(function(x){return '<tr><td>'+esc(x.label)+'</td><td class="num">'+esc(x.value)+'</td><td class="num '+x.dir+'">'+(x.pct?arrow(x)+' '+esc(x.pct):'—')+'</td></tr>'}).join(''):'<tr><td class="dim" colspan="3">NO DATA</td></tr>';
+    if(CUR==='brief')select('brief');
+  }).catch(function(){
+    $('#tt').innerHTML='<span class="dim">今天的早報還沒出來（每個交易日 08:10 更新）</span>';$('#tt').style.animation='none';
+    $('#mkt').innerHTML='<tr><td class="dim" colspan="3">今日早報尚未更新</td></tr>';
+  });
+}
+
+/* jobs */
+function jobsHTML(n){
+  if(JOBS===null)return '<div class="empty">LOADING…</div>';
+  if(JOBS===false)return '<div class="empty">暫時讀不到實習資訊，請直接到 INTRN 頁面查看。</div>';
+  var open=JOBS.filter(function(j){return j.days===null||j.days>=0});
+  if(!open.length)return '<div class="empty">目前沒有招募中的實習。</div>';
+  return open.slice(0,n).map(function(j){
+    var dd=j.days===null?'<span class="dd na">TBD</span>':'<span class="dd '+(j.days<=7?'hot':'ok')+'">D-'+j.days+'</span>';
+    return '<div class="dl"><span class="co">'+esc(j.company)+'</span>'+dd+'<span class="ti">'+esc(j.title)+(j.deadline?' · '+j.deadline.slice(5).replace('-','/')+' 截止':'')+'</span></div>';
+  }).join('');
+}
+function loadJobs(){
+  fetch(BASE+'internship/',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+    var today=Date.parse(todayTPE()),out=[];
+    t.split(/\{\s*id:\s*"/).slice(1).forEach(function(c){
+      var co=c.match(/company:\s*"([^"]*)"/),ti=c.match(/title:\s*"([^"]*)"/),dl=c.match(/deadline:\s*(?:"(\d{4}-\d{2}-\d{2})"|null)/);
+      if(!co||!ti)return;var d=dl&&dl[1]?dl[1]:null;
+      out.push({company:co[1],title:ti[1],deadline:d,days:d?Math.round((Date.parse(d)-today)/864e5):null});
+    });
+    out.sort(function(a,b){return(a.days===null?1e6:a.days)-(b.days===null?1e6:b.days)});JOBS=out;
+  }).catch(function(){JOBS=false}).then(function(){
+    $('#jobs').innerHTML=jobsHTML(4);if(CUR==='intern')select('intern');
+  });
+}
+
+/* command line */
+var CI=$('#cmd'),DR=$('#drop'),IDX=[],shown=[],sel=0;
+function buildIndex(){
+  DATA.islands.forEach(function(i){
+    IDX.push({type:'isle',id:i.id,code:i.code,t:i.name,sub:i.en,hay:(i.code+' '+i.name+' '+i.en+' '+i.desc).toLowerCase()});
+    i.pages.forEach(function(p){var k=kindOf(p);IDX.push({type:'page',u:p.u,code:i.code,t:p.t,sub:k,hay:(p.t+' '+i.code+' '+i.name+' '+k).toLowerCase()})});
+  });
+}
+function hl(t,w){if(!w)return esc(t);var x=t.toLowerCase().indexOf(w);if(x<0)return esc(t);return esc(t.slice(0,x))+'<mark>'+esc(t.slice(x,x+w.length))+'</mark>'+esc(t.slice(x+w.length))}
+function search(){
+  var raw=CI.value.trim().toLowerCase(),q=raw?raw.split(/\s+/):[];
+  if(!q.length){DR.classList.remove('show');shown=[];return}
+  shown=IDX.filter(function(x){return q.every(function(w){return x.hay.indexOf(w)>-1})}).map(function(x){
+    var s=(x.code.toLowerCase()===q[0]&&x.type==='isle'?10:0)+(x.type==='isle'?3:0)+(x.t.toLowerCase().indexOf(q[0])>-1?2:0);return{x:x,s:s};
+  }).sort(function(a,b){return b.s-a.s}).slice(0,40).map(function(a){return a.x});
+  sel=0;
+  DR.innerHTML=shown.length?shown.map(function(x,k){
+    return '<div class="dr'+(k===0?' sel':'')+'" data-k="'+k+'"><span class="c">'+x.code+'</span><span class="t">'+hl(x.t,q[0])+'<small>'+esc(x.sub)+'</small></span><span class="k">'+(x.type==='isle'?'DETAIL':'OPEN ↗')+'</span></div>';
+  }).join(''):'<div class="empty" style="padding:12px 14px">NO MATCH · 找不到「'+esc(raw)+'」</div>';
+  DR.classList.add('show');
+}
+function run(k){
+  var x=shown[k];
+  if(!x){var c=BYCODE[CI.value.trim().toUpperCase()];if(c){x={type:'isle',id:c.id}}else return}
+  DR.classList.remove('show');CI.value='';
+  if(x.type==='isle')select(x.id,true);else window.open(x.u,'_blank','noopener');
+}
+function mv(d){if(!shown.length)return;var n=DR.querySelectorAll('.dr');n[sel].classList.remove('sel');sel=(sel+d+shown.length)%shown.length;n[sel].classList.add('sel');n[sel].scrollIntoView({block:'nearest'})}
+CI.addEventListener('input',search);
+CI.addEventListener('keydown',function(e){
+  if(e.key==='ArrowDown'){e.preventDefault();mv(1)}else if(e.key==='ArrowUp'){e.preventDefault();mv(-1)}
+  else if(e.key==='Enter'){e.preventDefault();run(sel)}
+  else if(e.key==='Escape'){CI.value='';DR.classList.remove('show')}
+});
+DR.addEventListener('click',function(e){var r=e.target.closest('.dr');if(r)run(+r.getAttribute('data-k'))});
+$('#go').addEventListener('click',function(){run(sel)});
+document.addEventListener('click',function(e){if(!e.target.closest('.cmd'))DR.classList.remove('show')});
+document.addEventListener('keydown',function(e){
+  if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K')){e.preventDefault();CI.focus();CI.select();return}
+  if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();CI.focus()}
+});
+$('#keys').addEventListener('click',function(e){var b=e.target.closest('[data-cmd]');if(b){var c=BYCODE[b.getAttribute('data-cmd')];if(c)select(c.id,true)}});
+
+/* boot */
+fetch('sites.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
+  DATA=d;d.groups.forEach(function(g){GROUPS[g.id]=g});
+  d.islands.forEach(function(i){i.pages=i.pages||[];i.code=i.code||i.id.toUpperCase();ISL[i.id]=i;BYCODE[i.code]=i});
+  $('#sem').textContent=d.semester||'';
+  renderMonitor();renderDir();buildIndex();
+  var h=location.hash.slice(1).toUpperCase(),first=d.islands.filter(function(i){return i.current})[0];
+  select(BYCODE[h]?BYCODE[h].id:(first?first.id:d.islands[0].id));
+}).catch(function(){$('#d-body').innerHTML='<div class="empty">sites.json 載入失敗，請重新整理。</div>'});
+loadBrief();loadJobs();
+})();
+</script>
+</body>
+</html>

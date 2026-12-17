@@ -1,5 +1,5 @@
 {
- "_說明": "主頁 index_v2.html 的唯一資料來源。新增站台＝在 islands 加一筆；本學期課程把 current 設為 true；pages 是 Ctrl+K 搜尋與島嶼面板的頁面清單。座標 pos=桌機(1200x720)、mpos=手機(720x1200)，r=島嶼大小。 群組標籤位置：groups 的 lpos（桌機）/ mlpos（手機）。 下學期才開的課設 next: true（顯示「下學期」標籤，不會被當成封存）。",
+ "_說明": "主頁 index_v2.html 的唯一資料來源。新增站台＝在 islands 加一筆；本學期課程把 current 設為 true；pages 是 Ctrl+K 搜尋與島嶼面板的頁面清單。座標 pos=桌機(1200x720)、mpos=手機(720x1200)，r=島嶼大小。 群組標籤位置：groups 的 lpos（桌機）/ mlpos（手機）。 下學期才開的課設 next: true（顯示「下學期」標籤，不會被當成封存）。 code 為終端機版（index_v3.html）的代碼。",
  "semester": "115 學年度上學期",
  "groups": [
   {
@@ -149,7 +149,8 @@
      "t": "統計分配查表參考手冊",
      "u": "https://chadhsu226.github.io/Statistics1/tables.html"
     }
-   ]
+   ],
+   "code": "STAT1"
   },
   {
    "id": "stat2",
@@ -202,7 +203,8 @@
      "t": "卡方分配與 F 分配教學講義",
      "u": "https://chadhsu226.github.io/Statistics2/補充_Chi-Squared&F-distribution.html"
     }
-   ]
+   ],
+   "code": "STAT2"
   },
   {
    "id": "finmath",
@@ -299,7 +301,8 @@
      "t": "第六章 財務數學投影片",
      "u": "https://chadhsu226.github.io/financial-math/CH6_slides.html"
     }
-   ]
+   ],
+   "code": "FINM"
   },
   {
    "id": "python",
@@ -372,40 +375,8 @@
      "t": "單元 7 策略回測",
      "u": "https://chadhsu226.github.io/python-finance/Unit07_Backtest.html"
     }
-   ]
-  },
-  {
-   "id": "behfin",
-   "group": "course",
-   "icon": "🧠",
-   "name": "行為財務學",
-   "en": "Behavioral Finance",
-   "current": false,
-   "desc": "經典文獻導讀影片系列：市場非理性、噪音交易者與套利限制。",
-   "url": "https://chadhsu226.github.io/behavioral-finance/",
-   "pos": [
-    480,
-    200
    ],
-   "mpos": [
-    360,
-    250
-   ],
-   "r": 42,
-   "pages": [
-    {
-     "t": "Miller：為何高風險，反而常帶來低報酬？",
-     "u": "https://chadhsu226.github.io/behavioral-finance/"
-    },
-    {
-     "t": "DeLong et al.：噪音交易者風險",
-     "u": "https://chadhsu226.github.io/behavioral-finance/"
-    },
-    {
-     "t": "Shleifer & Vishny：套利悖論",
-     "u": "https://chadhsu226.github.io/behavioral-finance/"
-    }
-   ]
+   "code": "PYFN"
   },
   {
    "id": "intern",
@@ -426,7 +397,8 @@
    ],
    "r": 40,
    "pages": [],
-   "next": true
+   "next": true,
+   "code": "INTRN"
   },
   {
    "id": "brief",
@@ -447,7 +419,8 @@
     110
    ],
    "r": 24,
-   "pages": []
+   "pages": [],
+   "code": "BRIEF"
   },
   {
    "id": "aihub",
@@ -467,7 +440,8 @@
     260
    ],
    "r": 54,
-   "pages": []
+   "pages": [],
+   "code": "AIHUB"
   },
   {
    "id": "tools",
@@ -496,7 +470,8 @@
      "t": "考試計時器",
      "u": "https://chadhsu226.github.io/teacher_tool/timer.html"
     }
-   ]
+   ],
+   "code": "TOOLS"
   },
   {
    "id": "games",
@@ -597,7 +572,8 @@
      "t": "日光咖啡：尖峰時刻 SUNLIGHT RUSH",
      "u": "https://chadhsu226.github.io/games/sunlight-rush.html"
     }
-   ]
+   ],
+   "code": "GAME"
   },
   {
    "id": "fmi",
@@ -617,7 +593,8 @@
     820
    ],
    "r": 40,
-   "pages": []
+   "pages": [],
+   "code": "FMI"
   },
   {
    "id": "fi",
@@ -637,7 +614,8 @@
     960
    ],
    "r": 32,
-   "pages": []
+   "pages": [],
+   "code": "FIN"
   },
   {
    "id": "campus",
@@ -657,7 +635,8 @@
     1060
    ],
    "r": 44,
-   "pages": []
+   "pages": [],
+   "code": "MCU"
   },
   {
    "id": "office",
@@ -677,7 +656,8 @@
     1095
    ],
    "r": 30,
-   "pages": []
+   "pages": [],
+   "code": "E503"
   },
   {
    "id": "amc10",
@@ -698,7 +678,8 @@
     1090
    ],
    "r": 22,
-   "pages": []
+   "pages": [],
+   "code": "AMC10"
   }
  ]
 }
