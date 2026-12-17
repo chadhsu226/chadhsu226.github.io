@@ -69,6 +69,15 @@ main{padding:22px 0 10px}
 .sh .sp{flex:1}
 .sh .note{font-size:12.5px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.grid.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.grid.c5 .cc{padding:13px 12px 12px;gap:10px}
+.grid.c5 .badge{width:36px;height:36px;font-size:17px;border-radius:10px}
+.grid.c5 .ct h3{font-size:15px}
+.cc.wide{align-items:center;padding:11px 16px}
+.cc.wide .cd{-webkit-line-clamp:1;margin-top:1px}
+.cc.wide .ar{position:static;flex:none;font:500 13px 'DM Mono',monospace;color:#fff;background:linear-gradient(90deg,var(--a1),var(--a2));border-radius:8px;padding:6px 14px;white-space:nowrap}
+.cc.wide:hover .ar{color:#fff;transform:translateX(2px)}
+@media (max-width:1100px){.grid.c5{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* compact card */
 .cc{position:relative;display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:14px 14px 13px;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
@@ -118,7 +127,9 @@ footer a:hover{color:var(--ink)}
 @media (max-width:640px){
   .wrap{padding:0 14px}
   .who b span,.who small,.nav a.lk,.ib .tx,.ib kbd,.t-more{display:none}
-  .grid{grid-template-columns:1fr;gap:8px}
+  .grid,.grid.c5{grid-template-columns:1fr;gap:8px}
+  .cc.wide{align-items:flex-start}
+  .cc.wide .ar{display:none}
   .cc{padding:11px 12px}
   .cd{-webkit-line-clamp:1}
   .badge{width:36px;height:36px;font-size:17px}
@@ -132,6 +143,7 @@ footer a:hover{color:var(--ink)}
     <a href="#top" class="logo" aria-label="回到頂端">CH</a>
     <div class="who"><b>許智翔<span>Chih-Hsiang Hsu</span></b><small>銘傳大學 財務金融系 · Department of Finance, MCU</small></div>
     <span class="sp"></span>
+    <a class="lk" href="#lab">AI 實驗室</a>
     <a class="lk" href="#courses">課程</a>
     <a class="lk" href="#more">工具</a>
     <a class="lk" href="#clusters">學群</a>
@@ -150,12 +162,16 @@ footer a:hover{color:var(--ink)}
 
 <main id="top">
   <div class="wrap">
+    <section class="sec" id="lab">
+      <div class="sh"><h2>AI 實驗室</h2><span class="k">AI Lab · 開發中</span></div>
+      <div id="g-lab"></div>
+    </section>
     <section class="sec" id="courses">
       <div class="sh"><h2>課程</h2><span class="k">Courses</span><span class="sp"></span><span class="note" id="sem"></span></div>
-      <div class="grid" id="g-course"></div>
+      <div class="grid c5" id="g-course"></div>
     </section>
     <section class="sec" id="more">
-      <div class="sh"><h2>工具、實驗室與遊戲</h2><span class="k">Tools · Lab · Play</span></div>
+      <div class="sh"><h2>工具與遊戲</h2><span class="k">Tools · Play</span></div>
       <div class="grid" id="g-more"></div>
     </section>
     <section class="sec" id="clusters">
@@ -209,7 +225,7 @@ function todayTPE(){return new Date(Date.now()+8*3600e3).toISOString().slice(0,1
 function acc(i){var a=i.accent||['#6366f1','#4f46e5'];return '--a1:'+a[0]+';--a2:'+a[1]}
 
 /* cards */
-function card(i){
+function card(i,wide){
   var tags='';
   if(i.current)tags+='<span class="tag cur">本學期</span>';
   else if(i.next)tags+='<span class="tag nxt">下學期</span>';
@@ -217,17 +233,18 @@ function card(i){
   if(/BETA/.test(i.en))tags+='<span class="tag">BETA</span>';
   var meta=i.pages&&i.pages.length?'<div class="cm">'+i.pages.length+' 個頁面</div>':'';
   var extra=i.id==='intern'?'<div class="dl" id="jobs-mini"></div>':'';
-  return '<a class="cc" href="'+esc(i.url)+'" target="_blank" rel="noopener" style="'+acc(i)+'">'+
+  return '<a class="cc'+(wide?' wide':'')+'" href="'+esc(i.url)+'" target="_blank" rel="noopener" style="'+acc(i)+'">'+
     '<span class="badge">'+i.icon+'</span><span class="cb"><span class="ct"><h3>'+esc(i.name)+'</h3>'+tags+'</span>'+
-    '<p class="cd">'+esc(i.desc)+'</p>'+extra+meta+'</span><span class="ar">→</span></a>';
+    '<p class="cd">'+esc(i.desc)+'</p>'+extra+(wide?'':meta)+'</span><span class="ar">'+(wide?'進入作品集 →':'→')+'</span></a>';
 }
 function render(){
   var c=DATA.islands.filter(function(i){return i.group==='course'});
   var o=function(i){return i.current?0:i.next?1:2};
   c.sort(function(a,b){return o(a)-o(b)});
-  $('#g-course').innerHTML=c.map(card).join('');
-  $('#g-more').innerHTML=DATA.islands.filter(function(i){return /^(lab|teach|play|private)$/.test(i.group)&&i.id!=='brief'}).map(card).join('');
-  $('#g-mcu').innerHTML=DATA.islands.filter(function(i){return i.group==='mcu'}).map(card).join('');
+  $('#g-course').innerHTML=c.map(function(i){return card(i)}).join('');
+  var ai=ISL.aihub;$('#g-lab').innerHTML=ai?card(ai,true):'';
+  $('#g-more').innerHTML=DATA.islands.filter(function(i){return /^(lab|teach|play|private)$/.test(i.group)&&i.id!=='brief'&&i.id!=='aihub'}).map(function(i){return card(i)}).join('');
+  $('#g-mcu').innerHTML=DATA.islands.filter(function(i){return i.group==='mcu'}).map(function(i){return card(i)}).join('');
   $('#sem').textContent=DATA.semester||'';
   renderJobs();
 }
